@@ -12,14 +12,14 @@ const delay = (start: number) => `${(-start * LAP).toFixed(1)}s`;
 <div class="orbits" style={`--lap: ${LAP}s`}>
   <svg class="rings" width="1" height="1" aria-hidden="true">
     <defs>
-      <linearGradient id="ring" x1="-520" y1="110" x2="520" y2="-110" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#7DF7FF"></stop>
-        <stop offset=".5" stop-color="#D9CCFF"></stop>
-        <stop offset="1" stop-color="#FFB0E6"></stop>
+      <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B9A8FF" stop-opacity=".22"></stop>
+        <stop offset=".55" stop-color="#C4DCFF" stop-opacity=".5"></stop>
+        <stop offset="1" stop-color="#C8FBFF"></stop>
       </linearGradient>
     </defs>
-    <g class="wide">{wideOrbits.map((path) => <><path class="glow" d={path} /><path d={path} /></>)}</g>
-    <g class="tall"><path class="glow" d={tallOrbit} /><path d={tallOrbit} /></g>
+    <g class="wide">{wideOrbits.map(({ path, dots }) => <path d={path} pathLength={dots} />)}</g>
+    <g class="tall"><path d={tallOrbit.path} pathLength={tallOrbit.dots} /></g>
   </svg>
 
   <button class="planet me" type="button" data-destination={aboutMe.id} style={`--accent: ${aboutMe.accent}; --label-top: 95%`}>
@@ -31,7 +31,7 @@ const delay = (start: number) => `${(-start * LAP).toFixed(1)}s`;
     planets.map(({ id, label, accent, image, orbit, size, labelTop, start }, index) => (
       <div
         class="orbit"
-        style={`--wide: path('${wideOrbits[orbit]}'); --tall: path('${tallOrbit}'); --diameter: ${size}px; --wide-delay: ${delay(start)}; --tall-delay: ${delay(FIRST_TALL_START + index / planets.length)}`}
+        style={`--wide: path('${wideOrbits[orbit].path}'); --tall: path('${tallOrbit.path}'); --diameter: ${size}px; --wide-delay: ${delay(start)}; --tall-delay: ${delay(FIRST_TALL_START + index / planets.length)}`}
       >
         <button class="planet" type="button" data-destination={id} style={`--accent: ${accent}; --label-top: ${labelTop}`}>
           <span class="depth">
@@ -67,17 +67,19 @@ const delay = (start: number) => `${(-start * LAP).toFixed(1)}s`;
     top: 41%;
   }
 
+  /* One dash per dot: the path length is its number of dots. They fade behind me. */
   .rings {
     position: absolute;
     overflow: visible;
     fill: none;
     stroke: url(#ring);
-    stroke-width: 2;
+    stroke-width: max(4px, 2.7px / var(--scale));
+    stroke-dasharray: 0 1;
+    stroke-linecap: round;
     pointer-events: none;
   }
-  .rings .glow {
-    stroke-width: 7;
-    opacity: 0.26;
+  :global([data-short]) .rings {
+    stroke-dasharray: 0 2;
   }
   :global([data-layout='wide']) .rings .tall,
   :global([data-layout='tall']) .rings .wide {
