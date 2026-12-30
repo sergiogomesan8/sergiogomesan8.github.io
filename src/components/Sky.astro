@@ -3,12 +3,6 @@ import { art } from '../lib/asset';
 
 const layers = ['violet-light', 'orange-light', 'orange-dark', 'blue-dark', 'blue-light'];
 
-const rocks = [
-  { image: 'rock-red', size: 74, right: 68, top: 13.7, delay: 0 },
-  { image: 'rock-violet', size: 44, right: 36, top: 22.3, delay: -10 },
-  { image: 'rock-teal', size: 62, right: 612, bottom: 42, delay: -6 },
-];
-
 // Four-pointed stars: position in % of the screen, arm length in px, twinkle delay in s.
 const stars = [
   { x: 35.3, y: 7.7, arm: 13, delay: -3.1 },
@@ -29,23 +23,6 @@ const stars = [
 
   {stars.map(({ x, y, arm, delay }) => <i class="star" style={`left: ${x}%; top: ${y}%; --arm: ${arm}px; animation-delay: ${delay}s`} />)}
 
-  {
-    rocks.map(({ image, size, right, top, bottom, delay }) => (
-      <img
-        class="rock"
-        src={art(image)}
-        alt=""
-        style={{
-          width: `calc(${size}px * var(--scenery-scale))`,
-          right: `calc(${right}px * var(--scenery-scale))`,
-          top: top === undefined ? undefined : `${top}%`,
-          bottom: bottom === undefined ? undefined : `calc(${bottom}px * var(--scenery-scale))`,
-          animationDelay: `${delay}s`,
-        }}
-      />
-    ))
-  }
-
   <div class="horizon">
     <img src={art('horizon-violet')} alt="" />
     <img class="sky-layer" data-phase="orange" src={art('horizon-orange')} alt="" />
@@ -58,6 +35,14 @@ const stars = [
     position: absolute;
     inset: 0;
     pointer-events: none;
+  }
+
+  /* Darker than the planets, so they and the name stand out. */
+  .sky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 51% 45%, rgb(11 5 48 / 0.3), rgb(11 5 48 / 0.66) 75%);
   }
 
   .nebula {
@@ -76,16 +61,6 @@ const stars = [
     background: #fff6e0;
     clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
     animation: twinkle 5s ease-in-out infinite;
-  }
-
-  .rock {
-    position: absolute;
-    animation: drift 15s ease-in-out infinite;
-  }
-
-  /* It would float over the name on narrow screens. */
-  :global([data-layout='tall']) .rock:last-of-type {
-    display: none;
   }
 
   .horizon {
@@ -109,13 +84,8 @@ const stars = [
   @keyframes twinkle {
     50% { opacity: 0.25; transform: scale(0.6); }
   }
-  @keyframes drift {
-    50% { transform: translate(6px, -12px) rotate(9deg); }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .star,
-    .rock {
+    .star {
       animation: none;
     }
   }
