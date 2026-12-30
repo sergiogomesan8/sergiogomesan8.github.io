@@ -1,0 +1,280 @@
+---
+import { experience } from '../data/experience';
+
+// Position in % of the section, arm length in px. They stay near the edges, away from the text.
+const stars = [
+  { x: 4, y: 5, arm: 7 }, { x: 91, y: 8, arm: 11 }, { x: 12, y: 15, arm: 10 }, { x: 96, y: 21, arm: 6 },
+  { x: 7, y: 29, arm: 5 }, { x: 86, y: 34, arm: 8 }, { x: 14, y: 42, arm: 7 }, { x: 94, y: 47, arm: 12 },
+  { x: 3, y: 55, arm: 11 }, { x: 89, y: 61, arm: 6 }, { x: 10, y: 68, arm: 5 }, { x: 97, y: 74, arm: 9 },
+  { x: 5, y: 82, arm: 9 }, { x: 88, y: 87, arm: 10 }, { x: 13, y: 94, arm: 6 },
+];
+---
+
+<section id="timeline" class="experience" aria-labelledby="experience-title" tabindex="-1">
+  <svg class="edge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#5B1FD0" d="M0 62C180 8 330 20 520 58S880 112 1080 60 1330 6 1440 34V146H0Z"></path>
+    <path fill="#34109A" d="M0 92C200 42 360 48 560 88S900 134 1110 90 1350 44 1440 66V146H0Z"></path>
+    <path fill="#0B0530" d="M0 124C210 78 380 84 590 118S930 150 1130 122 1360 84 1440 100V152H0Z"></path>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 2000" preserveAspectRatio="none">
+      <path fill="#130842" d="M0 260C230 210 330 420 250 620S90 900 210 1120 120 1440 0 1420ZM1440 520C1200 560 1100 760 1190 960S1360 1220 1230 1420 1290 1800 1440 1840Z"></path>
+      <path fill="#1B0B58" d="M0 380C130 360 220 470 160 620S20 860 100 1080 50 1290 0 1290ZM1440 680C1290 700 1220 820 1280 980S1420 1230 1330 1420 1380 1650 1440 1680Z"></path>
+    </svg>
+    {stars.map(({ x, y, arm }) => <i class="star" style={`left: ${x}%; top: ${y}%; --arm: ${arm}px`} />)}
+  </div>
+
+  <h2 id="experience-title">Experience</h2>
+
+  <div class="journey" data-journey>
+    <svg class="route" aria-hidden="true"><path data-route></path></svg>
+    <div class="travelled" aria-hidden="true" data-travelled>
+      <div data-travelled-content>
+        <svg class="route"><path data-route></path></svg>
+      </div>
+    </div>
+
+    <ol>
+      {
+        experience.map(({ years, role, company, summary, size, colors: [base, band, stripe, highlight] }, index) => (
+          <li data-stop>
+            <svg class="planet" viewBox="0 0 100 100" style={`--size: ${size}px`} aria-hidden="true">
+              <clipPath id={`stop-${index}`}>
+                <circle cx="50" cy="50" r="45" />
+              </clipPath>
+              <g clip-path={`url(#stop-${index})`}>
+                <g transform={`rotate(${index * 47 - 20} 50 50)`}>
+                  <rect x="-25" y="-25" width="150" height="150" fill={base} />
+                  <path fill={band} d="M0 26C22 12 38 40 60 28S88 18 100 26V58C80 48 66 66 46 56S16 62 0 52Z" />
+                  <path fill={stripe} d="M0 34C22 22 36 48 60 36S90 30 100 34V44C82 38 66 54 46 46S16 50 0 44ZM18 74C34 62 52 80 70 70S92 74 100 70V84C70 92 40 84 18 82Z" />
+                  <path fill={highlight} d="M12 37C28 32 40 47 56 41 42 53 26 44 12 41ZM66 22C76 14 84 20 88 26 80 24 74 26 66 22Z" />
+                </g>
+                <path fill="#0B0526" opacity=".42" d="M66 0C92 30 88 74 44 100H100V0Z" />
+              </g>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#0B0526" stroke-width="5" />
+            </svg>
+            <div class="text">
+              <p class="years">{years}</p>
+              <h3>{role}</h3>
+              <p class="company">{company}</p>
+              {summary && <p class="summary">{summary}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <svg class="ship" viewBox="-40 -52 80 104" aria-hidden="true" data-ship>
+      <g stroke="#0B0526" stroke-width="4.5" stroke-linejoin="round">
+        <path class="flame" fill="#FF7A2A" d="M-8 -24Q-11 -38 0 -50 11 -38 8 -24Z"></path>
+        <path fill="#FFD43A" d="M-13 -10L-33 -26Q-34 -4 -14 10ZM13 -10L33 -26Q34 -4 14 10Z"></path>
+        <path fill="#12808A" d="M0 46C-17 28 -19 -2 -12 -24H12C19 -2 17 28 0 46Z"></path>
+        <path fill="#0E5E68" stroke="none" d="M2 41C15 26 16.5 0 10 -21.5H3C8 0 8 24 2 41Z"></path>
+        <circle cx="0" cy="11" r="8" fill="#BDFBFF"></circle>
+      </g>
+      <path stroke="#FFD43A" stroke-width="3" d="M-11 -13H11M-12 -6H12"></path>
+    </svg>
+  </div>
+</section>
+
+<script>
+  import '../scripts/journey';
+</script>
+
+<style>
+  .experience {
+    --edge: clamp(70px, 11vw, 150px);
+    position: relative;
+    z-index: 1;
+    margin-top: var(--edge);
+    padding: clamp(70px, 12vh, 120px) 0 max(120px, 50vh - 110px);
+    overflow-x: clip;
+    background: var(--night);
+    /* Covers the fraction of a pixel where the pinned cover would show at the end of the page. */
+    box-shadow: 0 2px var(--night);
+    outline: none;
+  }
+
+  .edge {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% - 1px);
+    width: 100%;
+    height: var(--edge);
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .backdrop svg {
+    width: 100%;
+    height: 100%;
+  }
+  .star {
+    position: absolute;
+    width: calc(var(--arm) * 1.6);
+    height: calc(var(--arm) * 2);
+    background: #fff6e0;
+    clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
+  }
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+    font-weight: 400;
+  }
+  h2 {
+    position: relative;
+    text-align: center;
+    font-size: clamp(30px, 4.4vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .journey {
+    position: relative;
+    max-width: 1240px;
+    margin: 30px auto 0;
+    padding-top: 130px;
+  }
+  .route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #6a55c9;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  /* The box slides down with the ship while its content slides up, so the lit route is uncovered with transforms alone. */
+  .travelled,
+  .travelled > div {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .travelled {
+    overflow: hidden;
+  }
+  .travelled .route {
+    stroke: #7df7ff;
+    stroke-width: 4;
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    --gap: 104px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: clamp(230px, 38vh, 330px);
+  }
+  .planet {
+    position: absolute;
+    left: var(--x, 50%);
+    top: 50%;
+    width: var(--size);
+    height: var(--size);
+    translate: -50% -50%;
+  }
+  .text {
+    position: absolute;
+    left: calc(var(--x, 50%) + var(--gap));
+    right: 24px;
+  }
+  li:nth-child(even) .text {
+    left: 24px;
+    right: calc(100% - var(--x, 50%) + var(--gap));
+    text-align: right;
+  }
+
+  .years {
+    font-size: clamp(19px, 3.3vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+  .reached .years {
+    color: #7df7ff;
+  }
+  h3 {
+    margin-top: 0.6em;
+    font-size: clamp(14px, 1.6vw, 22px);
+    line-height: 1.35;
+  }
+  .company {
+    margin-top: 0.6em;
+    font-size: clamp(12px, 1.05vw, 15px);
+    line-height: 1.5;
+  }
+  .summary {
+    max-width: 32em;
+    margin-top: 0.8em;
+    color: #d5ccff;
+    font-size: clamp(12px, 0.95vw, 14px);
+    line-height: 1.7;
+  }
+  li:nth-child(even) .summary {
+    margin-left: auto;
+  }
+
+  .ship {
+    position: absolute;
+    left: -29px;
+    top: -38px;
+    width: 58px;
+    height: 76px;
+    overflow: visible;
+    will-change: transform;
+  }
+  .flame {
+    transform-origin: 0 -24px;
+    animation: burn 0.36s steps(2) infinite;
+  }
+  @keyframes burn {
+    50% { transform: scaleY(0.72); }
+  }
+
+  @media (max-width: 700px) {
+    .star {
+      display: none;
+    }
+    li {
+      --gap: 50px;
+      height: 250px;
+    }
+    .planet {
+      width: calc(var(--size) * 0.66);
+      height: calc(var(--size) * 0.66);
+    }
+    .text {
+      right: 14px;
+    }
+    li:nth-child(even) .text {
+      left: 14px;
+    }
+    .ship {
+      left: -21px;
+      top: -27.5px;
+      width: 42px;
+      height: 55px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flame {
+      animation: none;
+    }
+  }
+</style>
