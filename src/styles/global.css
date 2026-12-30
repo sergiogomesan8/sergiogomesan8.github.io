@@ -41,8 +41,16 @@ body {
   margin: 0;
   background: var(--night);
   color: #fff;
-  font-family: Michroma, sans-serif;
+  font-family: 'Sora Variable', sans-serif;
+  font-size-adjust: 0.58;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
 }
 
 img,
