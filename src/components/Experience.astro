@@ -1,29 +1,10 @@
 ---
 import { experience } from '../data/experience';
-
-// Position in % of the section, arm length in px. They stay near the edges, away from the text.
-const stars = [
-  { x: 4, y: 5, arm: 7 }, { x: 91, y: 8, arm: 11 }, { x: 12, y: 15, arm: 10 }, { x: 96, y: 21, arm: 6 },
-  { x: 7, y: 29, arm: 5 }, { x: 86, y: 34, arm: 8 }, { x: 14, y: 42, arm: 7 }, { x: 94, y: 47, arm: 12 },
-  { x: 3, y: 55, arm: 11 }, { x: 89, y: 61, arm: 6 }, { x: 10, y: 68, arm: 5 }, { x: 97, y: 74, arm: 9 },
-  { x: 5, y: 82, arm: 9 }, { x: 88, y: 87, arm: 10 }, { x: 13, y: 94, arm: 6 },
-];
+import NightSky from './NightSky.astro';
 ---
 
 <section id="experience" class="experience" aria-labelledby="experience-title" tabindex="-1">
-  <svg class="edge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#5B1FD0" d="M0 62C180 8 330 20 520 58S880 112 1080 60 1330 6 1440 34V146H0Z"></path>
-    <path fill="#34109A" d="M0 92C200 42 360 48 560 88S900 134 1110 90 1350 44 1440 66V146H0Z"></path>
-    <path fill="#0B0530" d="M0 124C210 78 380 84 590 118S930 150 1130 122 1360 84 1440 100V152H0Z"></path>
-  </svg>
-
-  <div class="backdrop" aria-hidden="true">
-    <svg viewBox="0 0 1440 2000" preserveAspectRatio="none">
-      <path fill="#130842" d="M0 260C230 210 330 420 250 620S90 900 210 1120 120 1440 0 1420ZM1440 520C1200 560 1100 760 1190 960S1360 1220 1230 1420 1290 1800 1440 1840Z"></path>
-      <path fill="#1B0B58" d="M0 380C130 360 220 470 160 620S20 860 100 1080 50 1290 0 1290ZM1440 680C1290 700 1220 820 1280 980S1420 1230 1330 1420 1380 1650 1440 1680Z"></path>
-    </svg>
-    {stars.map(({ x, y, arm }) => <i class="star" style={`left: ${x}%; top: ${y}%; --arm: ${arm}px`} />)}
-  </div>
+  <NightSky />
 
   <h2 id="experience-title">Experience</h2>
 
@@ -84,41 +65,26 @@ const stars = [
 
 <style>
   .experience {
-    --edge: clamp(70px, 11vw, 150px);
+    --dusk: 60vh;
     position: relative;
     z-index: 1;
-    margin-top: var(--edge);
-    padding: clamp(70px, 12vh, 120px) 0 max(120px, 50vh - 110px);
+    margin-top: var(--dusk);
+    padding: clamp(70px, 12vh, 120px) 0 40px;
     overflow-x: clip;
     background: var(--night);
-    /* Covers the fraction of a pixel where the pinned cover would show at the end of the page. */
+    /* Covers the fraction of a pixel where the pinned cover would show below the section. */
     box-shadow: 0 2px var(--night);
     outline: none;
   }
 
-  .edge {
+  /* Night falls over the pinned cover as the section comes up. */
+  .experience::before {
+    content: '';
     position: absolute;
-    left: 0;
-    bottom: calc(100% - 1px);
-    width: 100%;
-    height: var(--edge);
-  }
-
-  .backdrop {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-  .backdrop svg {
-    width: 100%;
-    height: 100%;
-  }
-  .star {
-    position: absolute;
-    width: calc(var(--arm) * 1.6);
-    height: calc(var(--arm) * 2);
-    background: #fff6e0;
-    clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
+    inset: auto 0 calc(100% - 1px);
+    height: var(--dusk);
+    background: linear-gradient(#0b053000, #0b053030 20%, #0b053090 48%, #0b0530d8 74%, var(--night));
+    pointer-events: none;
   }
 
   h2,
@@ -249,9 +215,6 @@ const stars = [
   }
 
   @media (max-width: 700px) {
-    .star {
-      display: none;
-    }
     li {
       --gap: 50px;
       height: 250px;

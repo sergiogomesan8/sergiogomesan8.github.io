@@ -32,7 +32,7 @@ The reasons behind the design are in [docs/design.md](docs/design.md).
 
 - The sky travels through three colours in 96 seconds. **Lock color** freezes it and remembers the choice.
 - Hovering or focusing a planet stops the orbits; selecting it travels to its section.
-- Scrolling down from the cover, a small ship flies through my experience.
+- Scrolling down from the cover, night falls, a small ship flies through my experience, and my projects come next.
 - With "reduce motion" turned on in the system, everything stays still.
 
 ## Deploy

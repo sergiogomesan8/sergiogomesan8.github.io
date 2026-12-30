@@ -12,7 +12,7 @@ import { aboutMe, planets } from '../data/destinations';
 import { profile } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
 
-const dialogs = [aboutMe, ...planets].filter(({ id }) => id !== 'experience');
+const dialogs = [aboutMe, ...planets].filter(({ id }) => !['experience', 'projects'].includes(id));
 ---
 
 <Layout title={`${profile.name} · Software Engineer`} description={`${profile.name}, ${profile.role}. Pick a planet to see how I work and what I build.`}>
@@ -25,13 +25,8 @@ const dialogs = [aboutMe, ...planets].filter(({ id }) => id !== 'experience');
     <Identity />
   </main>
   <Experience />
-  {
-    dialogs.map((destination) => (
-      destination.id === 'projects'
-        ? <Destination {...destination}><Projects /></Destination>
-        : <Destination {...destination} />
-    ))
-  }
+  <Projects />
+  {dialogs.map((destination) => <Destination {...destination} />)}
 </Layout>
 
 <style>

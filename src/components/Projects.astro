@@ -1,13 +1,13 @@
 ---
 import { projects } from '../data/projects';
+import NightSky from './NightSky.astro';
 import ProjectIcon from './ProjectIcon.astro';
 ---
 
-<div class="projects" data-projects>
-  <section class="page" data-project-list>
-    <form method="dialog">
-      <button class="back"><span aria-hidden="true">←</span> Back to orbit</button>
-    </form>
+<section id="projects" class="projects" aria-labelledby="projects-title" tabindex="-1" data-projects>
+  <NightSky />
+
+  <div class="page" data-project-list>
     <h2 id="projects-title">Projects</h2>
     <ul class="grid">
       {
@@ -29,7 +29,7 @@ import ProjectIcon from './ProjectIcon.astro';
         ))
       }
     </ul>
-  </section>
+  </div>
 
   {
     projects.map(({ id, name, summary, tags, href, license, icon, color, install, highlights }) => (
@@ -69,7 +69,7 @@ import ProjectIcon from './ProjectIcon.astro';
       </article>
     ))
   }
-</div>
+</section>
 
 <script>
   import '../scripts/projects';
@@ -77,16 +77,28 @@ import ProjectIcon from './ProjectIcon.astro';
 
 <style>
   .projects {
-    --border: 1px solid #303030;
-    --muted: #c4c4c4;
-    --link: #8f96ff;
-    height: 100%;
-    overflow-y: auto;
+    --border: 1px solid #43358f;
+    --surface: #130943;
+    --muted: #d5ccff;
+    --link: #7df7ff;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    background: var(--night);
+    /* Covers the fraction of a pixel where the pinned cover would show below the section. */
+    box-shadow: 0 2px var(--night);
+    outline: none;
   }
+  /* A project fills the width, so the stars would sit behind its text. */
+  .projects:has([data-project]:not([hidden])) :global(.star) {
+    display: none;
+  }
+
   .page {
+    position: relative;
     max-width: 1280px;
     margin: 0 auto;
-    padding: 36px 40px 60px;
+    padding: clamp(70px, 12vh, 120px) 40px 120px;
   }
 
   h2,
@@ -121,10 +133,11 @@ import ProjectIcon from './ProjectIcon.astro';
   }
 
   #projects-title {
-    margin: 14px 0 40px;
+    margin-bottom: 48px;
     text-align: center;
-    font-size: clamp(30px, 3vw, 42px);
-    line-height: 1.2;
+    font-size: clamp(30px, 4.4vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
   .grid {
     display: grid;
@@ -140,6 +153,7 @@ import ProjectIcon from './ProjectIcon.astro';
     padding: 26px;
     border: var(--border);
     border-radius: 8px;
+    background: var(--surface);
   }
   .card:hover,
   .card:has(:focus-visible) {
@@ -210,8 +224,8 @@ import ProjectIcon from './ProjectIcon.astro';
   .repository {
     padding: 15px 18px;
     border-radius: 8px;
-    background: #fff;
-    color: #121212;
+    background: linear-gradient(90deg, var(--cyan), var(--lilac));
+    color: var(--ink);
     font-size: 12px;
     line-height: 1;
     text-align: center;
@@ -219,7 +233,7 @@ import ProjectIcon from './ProjectIcon.astro';
     white-space: nowrap;
   }
   .repository:hover {
-    background: #dcdeff;
+    background: var(--cyan);
   }
 
   .columns {
@@ -237,7 +251,7 @@ import ProjectIcon from './ProjectIcon.astro';
     padding: 18px;
     border: var(--border);
     border-radius: 8px;
-    background: #1b1b1b;
+    background: var(--ink);
     font: 13px/1.8 Consolas, Menlo, monospace;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -251,6 +265,7 @@ import ProjectIcon from './ProjectIcon.astro';
     padding: 14px;
     border: var(--border);
     border-radius: 8px;
+    background: var(--surface);
   }
   h4 {
     font-size: 13px;
@@ -264,6 +279,7 @@ import ProjectIcon from './ProjectIcon.astro';
     padding: 26px;
     border: var(--border);
     border-radius: 8px;
+    background: var(--surface);
   }
   aside h3:first-child {
     margin-top: 0;
@@ -271,10 +287,10 @@ import ProjectIcon from './ProjectIcon.astro';
 
   @media (max-width: 800px) {
     .page {
-      padding: 20px 18px 40px;
+      padding: 70px 18px 80px;
     }
     #projects-title {
-      margin-bottom: 26px;
+      margin-bottom: 32px;
     }
     .card {
       min-height: 0;
