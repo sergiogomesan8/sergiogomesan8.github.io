@@ -21,7 +21,9 @@ npm run build    # type-checks and builds into dist/
 | Orbits | `src/lib/orbits.ts` |
 | Sky colours and their timing | `src/styles/global.css` |
 | The monster | `src/scripts/monster.ts`, `src/scripts/tentacle.ts` |
-| Drawings | `public/art/` |
+| Drawings | `public/art/`, with the vector originals in `art/` |
+
+The reasons behind the design are in [docs/design.md](docs/design.md).
 
 ## How it behaves
 
