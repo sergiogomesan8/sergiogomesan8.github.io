@@ -6,7 +6,7 @@ What makes the cover what it is, and why. Changing anything here is Sergio's cal
 
 The page is not a classic home with a menu: it is a small solar system. Sergio sits in the middle and the sections orbit around him as planets. Choosing one travels to it, with its colour spreading from the planet until it fills the screen.
 
-The page is long: the cover is the first screen, and scrolling down slides the sections over it. The first one is the experience, and the Timeline planet scrolls to it.
+The page is long: the cover is the first screen, and scrolling down slides the sections over it. The first one is the experience, and the Experience planet scrolls to it.
 
 It should look drawn, vivid and slightly futuristic. It should not look childish, like an ad, like a grid of cards, or like a template with another name on it.
 

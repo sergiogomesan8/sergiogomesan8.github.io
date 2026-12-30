@@ -11,7 +11,7 @@ import { aboutMe, planets } from '../data/destinations';
 import { profile } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
 
-const dialogs = [aboutMe, ...planets].filter(({ id }) => id !== 'timeline');
+const dialogs = [aboutMe, ...planets].filter(({ id }) => id !== 'experience');
 ---
 
 <Layout title={`${profile.name} · Software Engineer`} description={`${profile.name}, ${profile.role}. Pick a planet to see how I work and what I build.`}>
