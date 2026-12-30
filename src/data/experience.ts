@@ -5,8 +5,16 @@ export interface Position {
   details: string[];
 }
 
+export interface Logo {
+  file: string;
+  width: number;
+  background: string;
+}
+
 export interface Stage {
   company: string;
+  team?: string;
+  logo: Logo;
   place: string;
   years: string;
   /** Newest first. */
@@ -16,7 +24,9 @@ export interface Stage {
 /** One stage for each company, newest first. */
 export const experience: Stage[] = [
   {
-    company: 'Cabify (Ads)',
+    company: 'Cabify',
+    team: 'Ads',
+    logo: { file: 'cabify.svg', width: 84, background: '#fff' },
     place: 'Madrid',
     years: '2026 – now',
     positions: [
@@ -33,6 +43,7 @@ export const experience: Stage[] = [
   },
   {
     company: 'Correcto',
+    logo: { file: 'correcto.png', width: 112, background: '#fff' },
     place: 'Madrid',
     years: '2022 – 2025',
     positions: [
@@ -56,6 +67,7 @@ export const experience: Stage[] = [
   },
   {
     company: 'NTT DATA',
+    logo: { file: 'ntt-data.svg', width: 104, background: '#0072bc' },
     place: 'Salamanca',
     years: '2022',
     positions: [
