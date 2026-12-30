@@ -1,5 +1,6 @@
 ---
 import { experience } from '../data/experience';
+import { logo as logoUrl } from '../lib/asset';
 ---
 
 <section id="experience" class="experience" aria-labelledby="experience-title" tabindex="-1">
@@ -7,13 +8,17 @@ import { experience } from '../data/experience';
 
   <ol>
     {
-      experience.map(({ company, place, years, positions }) => (
+      experience.map(({ company, team, logo, place, years, positions }) => (
         <li>
           <p class="years">{years}</p>
           <div class="card">
             <div class="card-title">
-              <span class="logo" aria-hidden="true">{company[0]}</span>
-              <h3>{company}</h3>
+              <h3>
+                <span class="logo" style={`background: ${logo.background}`}>
+                  <img src={logoUrl(logo.file)} alt={company} width={logo.width} />
+                </span>
+                {team}
+              </h3>
               <span class="place">{place}</span>
             </div>
             {positions.map((position) => (
@@ -119,18 +124,15 @@ import { experience } from '../data/experience';
   }
   .logo {
     display: grid;
-    flex: none;
     place-items: center;
-    width: 50px;
+    width: 128px;
     height: 50px;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--night);
-    font-size: 19px;
-    line-height: 1;
+    border-radius: 14px;
   }
   h3 {
-    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     font-size: 17px;
     line-height: 1.4;
   }
