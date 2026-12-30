@@ -21,7 +21,7 @@ export const projects: Project[] = [
     href: 'https://github.com/sergiogomesan8/how-i-build-software',
     license: 'MIT',
     icon: 'M4 6l6 6-6 6M13 18h7',
-    color: '#3438C9',
+    color: '#5B1FD0',
     install: {
       title: 'Install it in Claude Code',
       commands: [

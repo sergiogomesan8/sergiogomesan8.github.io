@@ -6,7 +6,7 @@ What makes the cover what it is, and why. Changing anything here is Sergio's cal
 
 The page is not a classic home with a menu: it is a small solar system. Sergio sits in the middle and the sections orbit around him as planets. Choosing one travels to it, with its colour spreading from the planet until it fills the screen.
 
-The page is long: the cover is the first screen, and scrolling down slides the sections over it. The first one is the experience, and the Experience planet scrolls to it.
+The page is long: the cover is the first screen, and scrolling down slides the sections over it. First the experience and then the projects, and their planets scroll to them. It is all one sky: the cover darkens into the night of the experience, and that night goes on to the end, with no edge between sections.
 
 It should look drawn, vivid and slightly futuristic. It should not look childish, like an ad, or like a template with another name on it.
 
@@ -22,7 +22,7 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 - **Typeface**: Michroma, with a dark outline over the drawings so it always reads.
 
 - **The experience**: a curved route on a night sky with a small planet for each job, years only, oldest first, and a small ship that flies down it towards the present as you scroll. The way travelled lights up in cyan.
-- **The projects**: a marketplace on a near-black background, with thin grey borders and blue tags. It is the one place with a grid of cards. Each project has a plain line icon, and choosing it swaps the grid for its page, with a link to GitHub.
+- **The projects**: a marketplace on the same night sky, with purple cards and cyan tags. It is the one place with a grid of cards. Each project has a plain line icon, and choosing it swaps the grid for its page, with a link to GitHub.
 
 ## Tried and discarded
 
@@ -34,7 +34,8 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 - A trail of many colours behind the meteor.
 - Washed-out colours.
 - For the experience: the meteor and its fire as the line, layers of colour with huge years, one planet in phases along an orbit, and a straight line.
-- For the projects: planets as icons or covers, and the details in a window over the grid.
+- For the projects: planets as icons or covers, the details in a window over the grid, and a near-black background with grey borders, on its own screen.
+- Between sections: a purple wave cutting the cover, the stars fading into near-black, and the curved surface of a planet.
 - A Gherkin scenario as the cover. The idea is worth keeping for **How I work**.
 
 ## Rules behind the scene
