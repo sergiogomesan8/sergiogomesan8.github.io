@@ -19,7 +19,7 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 - **The three skies**: violet, purple with orange, and blue, each one dark and light, melting into each other in a 96-second cycle, under a dark veil so he, the planets and the name stand out. **Lock color** freezes the moment and remembers it.
 - **The monster**: it leans in from the left or right edge, moves its tentacles at random and leaves. It stays attached to the edge; its whole body is never shown.
 - **Name and role** at the bottom left, menu at the top right. The menu stays on screen all the way down and underlines the current section. On phones, GitHub and LinkedIn are icons.
-- **Typeface**: Michroma, with a dark outline over the drawings so it always reads.
+- **Typeface**: Sora, semibold in the headings, with a dark outline over the drawings so it always reads.
 
 - **The experience**: a thin, plain line going down, newest first, with a small dot for each company and its years on the left. No glow, no gradients: it must not look like a video game. Each company is one stage with one wide card, built like the ones in the projects, even when he had more than one position there: the positions go inside, each with its own years. A sentence sums up each position and "Read more" opens the rest. Up to 760px the line moves to the left edge and the years go above each card.
 - **The projects**: a marketplace on the same sky, with cards of soft glass: a faint white, no border, round corners and the sky blurred behind, with white text and no neon. The experience shares the look of its cards, and so does the page of each project. Each project has a plain line icon, and choosing it swaps the grid for its page, with a link to GitHub.
@@ -33,6 +33,7 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 - A black hole, or his name in big letters, in the centre.
 - A trail of many colours behind the meteor.
 - Washed-out colours.
+- Michroma as the typeface: square and very wide, it looked like the menu of a video game.
 - For the experience: the meteor and its fire as the line, layers of colour with huge years, one planet in phases along an orbit, a straight horizontal line, a glowing line or bar, a curved route with planets and a ship that flew down it, a dotted orbit, a constellation, and one job at a time in big letters.
 - For the projects: planets as icons or covers, the details in a window over the grid, and a near-black background with grey borders, on its own screen.
 - For the cards: translucent purple with a border and cyan text, which looked like the panels of a video game, and no cards at all.
