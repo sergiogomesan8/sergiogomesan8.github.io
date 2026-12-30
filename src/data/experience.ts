@@ -1,45 +1,70 @@
-export interface Stop {
-  years: string;
+export interface Position {
   role: string;
-  company: string;
-  summary?: string;
-  /** Diameter of the planet: the longer the stop, the bigger it is. */
-  size: number;
-  /** Surface of the planet, from the base to the highlight. */
-  colors: [string, string, string, string];
+  years: string;
+  summary: string;
+  details: string[];
 }
 
-/** Oldest first: the ship flies down towards the present. */
-export const experience: Stop[] = [
+export interface Stage {
+  company: string;
+  place: string;
+  years: string;
+  /** Newest first. */
+  positions: Position[];
+}
+
+/** One stage for each company, newest first. */
+export const experience: Stage[] = [
   {
-    years: '2022',
-    role: 'Web Developer',
-    company: 'NTT DATA, Salamanca',
-    summary: 'Web apps for clients, with Scrum.',
-    size: 64,
-    colors: ['#8A0CA0', '#FF4FA8', '#FFA0D8', '#FFE6F5'],
-  },
-  {
-    years: '2022 – 2023',
-    role: 'Full Stack Engineer',
-    company: 'Correcto, Madrid',
-    summary: 'Angular web app and Chrome extension.',
-    size: 88,
-    colors: ['#0B4A66', '#1E7BFF', '#6FD0FF', '#E6FBFF'],
-  },
-  {
-    years: '2023 – 2025',
-    role: 'Product Backend Engineer',
-    company: 'Correcto, Madrid',
-    summary: 'Backend for a startup that improves written Spanish with AI.',
-    size: 116,
-    colors: ['#0B5E78', '#12A5A0', '#2BF5C8', '#D8FFF0'],
-  },
-  {
+    company: 'Cabify (Ads)',
+    place: 'Madrid',
     years: '2026 – now',
-    role: 'Software Engineer',
-    company: 'Cabify (Ads), Madrid',
-    size: 96,
-    colors: ['#7A3BFF', '#A98BFF', '#35F2FF', '#E6FBFF'],
+    positions: [
+      {
+        role: 'Software Engineer',
+        years: '2026 – now',
+        summary: 'Building the ads people see in the Cabify app, from the backend to the app itself.',
+        details: [
+          'I develop across the whole product: the backend, in Go and Elixir, and the Android and iOS apps. I work closely with product and take initiatives from definition to production. So far that has meant new ad formats, better targeting, and stronger observability, with technical and business alerting and dashboards.',
+          'My work goes beyond writing code. I help shape and prioritise what we build, write the technical proposals, plan the rollout, and look at the data afterwards to see whether it worked. I also document our systems and take part in support and operations.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Correcto',
+    place: 'Madrid',
+    years: '2022 – 2025',
+    positions: [
+      {
+        role: 'Product Backend Engineer',
+        years: '2023 – 2025',
+        summary: 'Backend for a startup that improves written Spanish with AI.',
+        details: [
+          'I worked on the backend services behind the web app and the Chrome extension, in Python with Django REST Framework, following Clean Architecture. I also looked after the infrastructure end to end, from the deployment pipelines to monitoring in production. For a year I was the only backend developer. I also took part in the migration from Google Cloud to AWS, where I set up the production environment.',
+        ],
+      },
+      {
+        role: 'Full Stack Engineer',
+        years: '2022 – 2023',
+        summary: 'Angular web app and Chrome extension.',
+        details: [
+          'I developed the main web app in Angular and built the Chrome extension, a grammar checker and AI writing tool. On the backend, I worked on several microservices with Node.js and Express.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'NTT DATA',
+    place: 'Salamanca',
+    years: '2022',
+    positions: [
+      {
+        role: 'Web Developer',
+        years: '2022',
+        summary: 'Web apps for clients, with Scrum.',
+        details: ['I built web apps for clients. It was my first full-time job, while I was finishing my degree.'],
+      },
+    ],
   },
 ];
