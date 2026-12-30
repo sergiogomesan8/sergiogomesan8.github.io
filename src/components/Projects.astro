@@ -1,0 +1,304 @@
+---
+import { projects } from '../data/projects';
+import ProjectIcon from './ProjectIcon.astro';
+---
+
+<div class="projects" data-projects>
+  <section class="page" data-project-list>
+    <form method="dialog">
+      <button class="back"><span aria-hidden="true">←</span> Back to orbit</button>
+    </form>
+    <h2 id="projects-title">Projects</h2>
+    <ul class="grid">
+      {
+        projects.map(({ id, name, summary, tags, icon, color }) => (
+          <li class="card">
+            <div class="card-title">
+              <ProjectIcon icon={icon} color={color} />
+              <h3>
+                <button data-open-project={id}>{name}</button>
+              </h3>
+            </div>
+            <p>{summary}</p>
+            <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+            <div class="card-foot" aria-hidden="true">
+              <span>See details</span>
+              <span>→</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    projects.map(({ id, name, summary, tags, href, license, icon, color, install, highlights }) => (
+      <article class="page" data-project={id} aria-labelledby={`project-${id}`} hidden>
+        <button class="back" data-close-project>
+          <span aria-hidden="true">←</span> All projects
+        </button>
+        <header>
+          <ProjectIcon icon={icon} color={color} />
+          <h2 id={`project-${id}`} tabindex="-1">{name}</h2>
+          <a class="repository" href={href} target="_blank" rel="noopener">
+            View on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+        <div class="columns">
+          <div>
+            <p>{summary}</p>
+            <h3>{install.title}</h3>
+            <pre>{install.commands.join('\n')}</pre>
+            <h3>{highlights.title}</h3>
+            <ul class="highlights">
+              {highlights.items.map((item) => (
+                <li>
+                  <h4>{item.name}</h4>
+                  <p>{item.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <aside>
+            <h3>Built around</h3>
+            <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+            <h3>License</h3>
+            <p>{license}</p>
+          </aside>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<script>
+  import '../scripts/projects';
+</script>
+
+<style>
+  .projects {
+    --border: 1px solid #303030;
+    --muted: #c4c4c4;
+    --link: #8f96ff;
+    height: 100%;
+    overflow-y: auto;
+  }
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 40px 60px;
+  }
+
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  pre {
+    margin: 0;
+    font-weight: 400;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .back {
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+  }
+  .back:hover {
+    color: #fff;
+  }
+
+  #projects-title {
+    margin: 14px 0 40px;
+    text-align: center;
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.2;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 380px));
+    justify-content: center;
+    gap: 26px;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 26px;
+    border: var(--border);
+    border-radius: 8px;
+  }
+  .card:hover,
+  .card:has(:focus-visible) {
+    border-color: var(--link);
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .card-title h3 {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .card-title button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  /* The whole card is clickable, while its only control stays the name. */
+  .card-title button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .card p {
+    margin: 18px 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    color: var(--link);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .card .tags {
+    margin-top: auto;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: var(--border);
+    font-size: 12px;
+  }
+
+  header {
+    --icon-size: 78px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 14px 0 32px;
+  }
+  header h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(19px, 2.4vw, 32px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    outline: none;
+  }
+  .repository {
+    padding: 15px 18px;
+    border-radius: 8px;
+    background: #fff;
+    color: #121212;
+    font-size: 12px;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .repository:hover {
+    background: #dcdeff;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-items: start;
+    gap: 44px;
+  }
+  .columns h3 {
+    margin: 28px 0 14px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  pre {
+    padding: 18px;
+    border: var(--border);
+    border-radius: 8px;
+    background: #1b1b1b;
+    font: 13px/1.8 Consolas, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .highlights li {
+    padding: 14px;
+    border: var(--border);
+    border-radius: 8px;
+  }
+  h4 {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .highlights p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  aside {
+    padding: 26px;
+    border: var(--border);
+    border-radius: 8px;
+  }
+  aside h3:first-child {
+    margin-top: 0;
+  }
+
+  @media (max-width: 800px) {
+    .page {
+      padding: 20px 18px 40px;
+    }
+    #projects-title {
+      margin-bottom: 26px;
+    }
+    .card {
+      min-height: 0;
+    }
+    header {
+      --icon-size: 54px;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    header h2 {
+      flex-basis: 60%;
+    }
+    .repository {
+      width: 100%;
+    }
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+  @media (max-width: 500px) {
+    .highlights {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

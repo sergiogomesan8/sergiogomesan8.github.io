@@ -21,5 +21,5 @@ Sergio's portfolio: an animated space cover where every planet is a section. [RE
 
 1. `npm run build` type-checks and builds. There are no automated tests yet.
 2. Look at the page at 1440x900, 1024x768, 390x844 and 360x640, and in the three sky colours.
-3. Check that lock color survives a reload, that the Experience planet scrolls to its section, that every other planet opens and closes (button and Escape), and that nothing moves with `prefers-reduced-motion`.
+3. Check that lock color survives a reload, that the Experience planet scrolls to its section, that every other planet opens and closes (button and Escape), that a project opens and goes back to the grid, and that nothing moves with `prefers-reduced-motion`.
 4. No errors in the browser console.

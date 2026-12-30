@@ -6,6 +6,7 @@ import Meteor from '../components/Meteor.astro';
 import Monster from '../components/Monster.astro';
 import Navigation from '../components/Navigation.astro';
 import Orbits from '../components/Orbits.astro';
+import Projects from '../components/Projects.astro';
 import Sky from '../components/Sky.astro';
 import { aboutMe, planets } from '../data/destinations';
 import { profile } from '../data/profile';
@@ -24,7 +25,13 @@ const dialogs = [aboutMe, ...planets].filter(({ id }) => id !== 'experience');
     <Identity />
   </main>
   <Experience />
-  {dialogs.map((destination) => <Destination {...destination} />)}
+  {
+    dialogs.map((destination) => (
+      destination.id === 'projects'
+        ? <Destination {...destination}><Projects /></Destination>
+        : <Destination {...destination} />
+    ))
+  }
 </Layout>
 
 <style>
