@@ -5,6 +5,14 @@
   --lilac: #a98bff;
   --focus: #e4ff3a;
 
+  /* Cards, in every section. */
+  --surface: rgb(255 255 255 / 0.08);
+  --surface-hover: rgb(255 255 255 / 0.13);
+  --blur: blur(26px);
+  --radius: 22px;
+  --divider: 1px solid rgb(255 255 255 / 0.14);
+  --muted: rgb(255 255 255 / 0.78);
+
   /* Set by the script in Layout.astro. */
   --scale: 1;
   --scenery-scale: 1;
