@@ -23,6 +23,7 @@ npm run build    # type-checks and builds into dist/
 | Orbits | `src/lib/orbits.ts` |
 | Sky colours and their timing | `src/styles/global.css` |
 | The monster | `src/scripts/monster.ts`, `src/scripts/tentacle.ts` |
+| The meteor and the rocks | `src/scripts/visitors.ts` |
 | Drawings | `public/art/`, with the vector originals in `art/` |
 
 The reasons behind the design are in [docs/design.md](docs/design.md).

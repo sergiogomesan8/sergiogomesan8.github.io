@@ -13,8 +13,10 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 ## Approved, leave as is
 
 - **The character**: his face, the teal track jacket with yellow stripes and no brand, grey trousers, moustache and goatee, a silver hoop, no glasses. Sitting with the laptop.
-- **The meteor and its fire**: a cratered rock with a hand-drawn flame in six frames. Fire colours only.
-- **The three skies**: violet, purple with orange, and blue, each one dark and light, melting into each other in a 96-second cycle. **Lock color** freezes the moment and remembers it.
+- **The meteor and its fire**: a cratered rock with a hand-drawn flame in six frames. Fire colours only. It crosses the sky now and then instead of staying.
+- **The rocks**: one drifts by now and then, taking turns with the meteor.
+- **The orbits**: evenly spaced dots, bright in front of him and faint behind.
+- **The three skies**: violet, purple with orange, and blue, each one dark and light, melting into each other in a 96-second cycle, under a dark veil so he, the planets and the name stand out. **Lock color** freezes the moment and remembers it.
 - **The monster**: it leans in from the left or right edge, moves its tentacles at random and leaves. It stays attached to the edge; its whole body is never shown.
 - **Name and role** at the bottom left, links at the top right.
 - **Typeface**: Michroma, with a dark outline over the drawings so it always reads.
@@ -24,6 +26,9 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 
 ## Tried and discarded
 
+- The sky at full brightness with the meteor and the rocks always there: everything asked for attention at once.
+- For the orbits: thick glowing lines, thin lines, and a trail behind each planet.
+- Two or four orbits on phones: narrow ovals that left him and the planets small.
 - The screen, or a light, following the cursor.
 - A black hole, or his name in big letters, in the centre.
 - A trail of many colours behind the meteor.
@@ -34,7 +39,10 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 
 ## Rules behind the scene
 
-- Orbits lie down on wide screens and stand up on tall ones (`data-layout`), so the planets never leave the screen.
+- Wide screens have four orbits lying down. Tall ones have a single one standing up, shared by the four planets (`data-layout`), so they never leave the screen.
+- On phones held sideways (`data-short`) the links move to the bottom right, away from the planets.
+- The label sits below its planet in front of him and above it behind him, so his head never hides it.
+- The meteor and the rocks never come out while the monster is there, and none of them does with reduced motion.
 - The scene scales as a whole, but labels never go below 12px.
 - Planets pass in front of him in the lower half of the orbit and behind in the upper half.
 - Hovering or focusing a planet stops every orbit, so it can always be clicked.
