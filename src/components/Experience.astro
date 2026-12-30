@@ -160,8 +160,10 @@ const stars = [
     inset: 0;
     will-change: transform;
   }
+  /* It rests over the cover until the ship flies, so it must let the clicks through. */
   .travelled {
     overflow: hidden;
+    pointer-events: none;
   }
   .travelled .route {
     stroke: #7df7ff;
