@@ -8,12 +8,14 @@ const { id, label, background, image } = Astro.props;
 ---
 
 <dialog id={id} class="destination" aria-labelledby={`${id}-title`} style={`--background: ${background}`}>
-  <img src={art(image)} alt="" loading="lazy" />
-  <form method="dialog">
-    <h2 id={`${id}-title`}>{label}</h2>
-    <p>Landing soon.</p>
-    <button>Back to orbit</button>
-  </form>
+  <slot>
+    <img src={art(image)} alt="" loading="lazy" />
+    <form method="dialog">
+      <h2 id={`${id}-title`}>{label}</h2>
+      <p>Landing soon.</p>
+      <button>Back to orbit</button>
+    </form>
+  </slot>
 </dialog>
 
 <style>

@@ -19,6 +19,7 @@ npm run build    # type-checks and builds into dist/
 | Name, role and links | `src/data/profile.ts` |
 | Planets and sections | `src/data/destinations.ts` |
 | Experience | `src/data/experience.ts`, and `src/scripts/journey.ts` for the ship and its route |
+| Projects | `src/data/projects.ts` |
 | Orbits | `src/lib/orbits.ts` |
 | Sky colours and their timing | `src/styles/global.css` |
 | The monster | `src/scripts/monster.ts`, `src/scripts/tentacle.ts` |
