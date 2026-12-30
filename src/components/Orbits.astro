@@ -1,22 +1,25 @@
 ---
 import { aboutMe, planets } from '../data/destinations';
 import { art } from '../lib/asset';
-import { tallOrbits, wideOrbits } from '../lib/orbits';
+import { tallOrbit, wideOrbits } from '../lib/orbits';
 
 const LAP = 72;
+const FIRST_TALL_START = 0.07;
+
+const delay = (start: number) => `${(-start * LAP).toFixed(1)}s`;
 ---
 
 <div class="orbits" style={`--lap: ${LAP}s`}>
   <svg class="rings" width="1" height="1" aria-hidden="true">
     <defs>
-      <linearGradient id="ring" x1="-520" y1="110" x2="520" y2="-110" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#7DF7FF"></stop>
-        <stop offset=".5" stop-color="#D9CCFF"></stop>
-        <stop offset="1" stop-color="#FFB0E6"></stop>
+      <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B9A8FF" stop-opacity=".22"></stop>
+        <stop offset=".55" stop-color="#C4DCFF" stop-opacity=".5"></stop>
+        <stop offset="1" stop-color="#C8FBFF"></stop>
       </linearGradient>
     </defs>
-    <g class="wide">{wideOrbits.map((path) => <><path class="glow" d={path} /><path d={path} /></>)}</g>
-    <g class="tall">{tallOrbits.map((path) => <><path class="glow" d={path} /><path d={path} /></>)}</g>
+    <g class="wide">{wideOrbits.map(({ path, dots }) => <path d={path} pathLength={dots} />)}</g>
+    <g class="tall"><path d={tallOrbit.path} pathLength={tallOrbit.dots} /></g>
   </svg>
 
   <button class="planet me" type="button" data-destination={aboutMe.id} style={`--accent: ${aboutMe.accent}; --label-top: 95%`}>
@@ -25,17 +28,17 @@ const LAP = 72;
   </button>
 
   {
-    planets.map(({ id, label, accent, image, orbit, size, labelTop, start }) => (
+    planets.map(({ id, label, accent, image, orbit, size, labelTop, start }, index) => (
       <div
         class="orbit"
-        style={`--wide: path('${wideOrbits[orbit]}'); --tall: path('${tallOrbits[orbit]}'); --size: ${size}px; animation-delay: ${(-start * LAP).toFixed(1)}s`}
+        style={`--wide: path('${wideOrbits[orbit].path}'); --tall: path('${tallOrbit.path}'); --diameter: ${size}px; --wide-delay: ${delay(start)}; --tall-delay: ${delay(FIRST_TALL_START + index / planets.length)}`}
       >
-        <div class="depth" style="animation-delay: inherit">
-          <button class="planet" type="button" data-destination={id} style={`--accent: ${accent}; --label-top: ${labelTop}`}>
+        <button class="planet" type="button" data-destination={id} style={`--accent: ${accent}; --label-top: ${labelTop}`}>
+          <span class="depth">
             <img src={art(image)} alt="" draggable="false" />
-            <span class="label">{label}</span>
-          </button>
-        </div>
+          </span>
+          <span class="label">{label}</span>
+        </button>
       </div>
     ))
   }
@@ -49,28 +52,34 @@ const LAP = 72;
   /* A zero-sized box in the middle of the screen: every orbit is drawn around it. */
   .orbits {
     position: absolute;
-    left: 53.9%;
-    top: 43.3%;
+    left: 51%;
+    top: 45.5%;
     width: 0;
     height: 0;
     transform: scale(var(--scale));
   }
   :global([data-layout='tall']) .orbits {
     left: 50%;
-    top: 46%;
+    top: calc(50% + 35px - var(--name-height) / 2);
+  }
+  :global([data-short]) .orbits {
+    left: 62%;
+    top: 41%;
   }
 
+  /* One dash per dot: the path length is its number of dots. They fade behind me. */
   .rings {
     position: absolute;
     overflow: visible;
     fill: none;
     stroke: url(#ring);
-    stroke-width: 2;
+    stroke-width: max(4px, 2.7px / var(--scale));
+    stroke-dasharray: 0 1;
+    stroke-linecap: round;
     pointer-events: none;
   }
-  .rings .glow {
-    stroke-width: 7;
-    opacity: 0.26;
+  :global([data-short]) .rings {
+    stroke-dasharray: 0 2;
   }
   :global([data-layout='wide']) .rings .tall,
   :global([data-layout='tall']) .rings .wide {
@@ -78,6 +87,8 @@ const LAP = 72;
   }
 
   .orbit {
+    --size: var(--diameter);
+    --delay: var(--wide-delay);
     position: absolute;
     left: 0;
     top: 0;
@@ -85,16 +96,19 @@ const LAP = 72;
     height: var(--size);
     offset-path: var(--wide);
     offset-rotate: 0deg;
-    animation: travel var(--lap) linear infinite, layer var(--lap) linear infinite;
+    animation: travel var(--lap) linear var(--delay) infinite, layer var(--lap) linear var(--delay) infinite;
   }
   :global([data-layout='tall']) .orbit {
+    --size: calc(var(--diameter) * 1.12);
+    --delay: var(--tall-delay);
     offset-path: var(--tall);
   }
 
   .depth {
+    display: block;
     width: 100%;
     height: 100%;
-    animation: depth var(--lap) ease-in-out infinite;
+    animation: depth var(--lap) ease-in-out var(--delay) infinite;
   }
 
   .planet {
@@ -115,16 +129,22 @@ const LAP = 72;
     margin: -13.33%;
   }
 
+  /* No z-index here: planets pass in front of the drawing, never in front of its label. */
   .me {
+    --zoom: 1;
     position: absolute;
-    z-index: 2;
-    left: -123px;
-    top: -191px;
-    width: 246px;
-    height: 327px;
+    left: calc(-123px * var(--zoom));
+    top: calc(-27px - 164px * var(--zoom));
+    width: calc(246px * var(--zoom));
+    height: calc(327px * var(--zoom));
     border-radius: 24px;
   }
+  :global([data-layout='tall']) .me {
+    --zoom: 1.42;
+  }
   .me img {
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
     margin: 0;
@@ -144,11 +164,17 @@ const LAP = 72;
     -webkit-text-stroke: 5px var(--ink);
     paint-order: stroke fill;
   }
+  .me .label {
+    z-index: 4;
+  }
+  .orbit .label {
+    animation: label var(--lap) linear var(--delay) infinite;
+  }
 
   .planet:focus-visible {
     transform: scale(1.14);
   }
-  .orbits:has(.planet:focus-visible) :is(.orbit, .depth) {
+  .orbits:has(.planet:focus-visible) :is(.orbit, .depth, .orbit .label) {
     animation-play-state: paused;
   }
   @media (hover: hover) {
@@ -158,7 +184,7 @@ const LAP = 72;
     .planet:hover .label {
       color: var(--accent);
     }
-    .orbits:has(.planet:hover) :is(.orbit, .depth) {
+    .orbits:has(.planet:hover) :is(.orbit, .depth, .orbit .label) {
       animation-play-state: paused;
     }
   }
@@ -178,8 +204,20 @@ const LAP = 72;
     75% { scale: 0.78; }
   }
 
+  /* Below the planet when it is close, above it when it goes behind me, so my head never hides it. */
+  @keyframes label {
+    0% { opacity: 0; transform: translateX(-50%); }
+    1.5%, 48.5% { opacity: 1; transform: translateX(-50%); }
+    49.9% { opacity: 0; transform: translateX(-50%); }
+    50% { opacity: 0; transform: translate(-50%, calc(var(--size) * -0.8 - 1em)); }
+    51.5%, 98.5% { opacity: 1; transform: translate(-50%, calc(var(--size) * -0.8 - 1em)); }
+    99.9% { opacity: 0; transform: translate(-50%, calc(var(--size) * -0.8 - 1em)); }
+    100% { opacity: 0; transform: translateX(-50%); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .orbit,
+    .orbit .label,
     .depth {
       animation-play-state: paused;
     }

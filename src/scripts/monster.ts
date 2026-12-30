@@ -11,8 +11,8 @@ const HEIGHT = 680;
 const ART_SCALE = 0.72;
 const BODY = { x: -200, y: 0, width: 460, height: 600 };
 
-const FIRST_VISIT = 5;
-const REST: [number, number] = [18, 38];
+const FIRST_VISIT = 25;
+const REST: [number, number] = [45, 80];
 const STAY: [number, number] = [10, 16];
 const SLIDE = 2.2;
 

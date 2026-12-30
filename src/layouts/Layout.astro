@@ -35,9 +35,14 @@ const preview = new URL('og.jpg', Astro.site);
         const fit = () => {
           const { innerWidth: w, innerHeight: h } = window;
           const tall = w / h < 0.85;
-          const scale = tall ? Math.min(w / 680, h / 1240) : Math.min(w / 1280, h / 860);
+          const short = !tall && h < 500;
+          // On tall screens the orbit fits between the links and the name.
+          const nameHeight = Math.min(h * 0.06 + w * 0.15, 165);
+          const scale = tall ? Math.min(w / 680, (h - 70 - nameHeight) / 920) : Math.min(w / 1280, h / 900);
           root.dataset.layout = tall ? 'tall' : 'wide';
+          root.toggleAttribute('data-short', short);
           root.style.setProperty('--scale', scale);
+          root.style.setProperty('--name-height', `${nameHeight}px`);
           root.style.setProperty('--scenery-scale', tall ? Math.min(Math.max(w / 700, 0.5), 0.9) : scale);
         };
         fit();

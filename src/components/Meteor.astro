@@ -16,13 +16,14 @@ const frames = Array.from({ length: FRAMES }, (_, i) => ({
 
 <style>
   .meteor {
-    position: absolute;
-    left: calc(-35px * var(--scenery-scale));
-    top: calc(-64px * var(--scenery-scale));
+    position: relative;
     width: calc(740px * var(--scenery-scale));
     aspect-ratio: 74 / 35;
     pointer-events: none;
     animation: shake 1.9s ease-in-out infinite;
+  }
+  :global([data-layout='tall']) .meteor {
+    width: calc(560px * var(--scenery-scale));
   }
 
   .meteor img {

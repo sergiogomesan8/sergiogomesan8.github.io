@@ -1,0 +1,33 @@
+---
+import { art } from '../lib/asset';
+import Meteor from './Meteor.astro';
+
+const rocks = [
+  { image: 'rock-red', size: 74 },
+  { image: 'rock-violet', size: 44 },
+  { image: 'rock-teal', size: 62 },
+];
+---
+
+<div class="visitor" aria-hidden="true" data-meteor hidden><Meteor /></div>
+{
+  rocks.map(({ image, size }) => (
+    <img class="visitor" src={art(image)} alt="" style={`width: calc(${size}px * var(--scenery-scale))`} data-rock hidden />
+  ))
+}
+
+<script>
+  import '../scripts/visitors';
+</script>
+
+<style>
+  .visitor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+  .visitor[hidden] {
+    display: none;
+  }
+</style>

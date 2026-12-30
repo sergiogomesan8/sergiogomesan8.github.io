@@ -2,12 +2,12 @@
 import Destination from '../components/Destination.astro';
 import Experience from '../components/Experience.astro';
 import Identity from '../components/Identity.astro';
-import Meteor from '../components/Meteor.astro';
 import Monster from '../components/Monster.astro';
 import Navigation from '../components/Navigation.astro';
 import Orbits from '../components/Orbits.astro';
 import Projects from '../components/Projects.astro';
 import Sky from '../components/Sky.astro';
+import Visitors from '../components/Visitors.astro';
 import { aboutMe, planets } from '../data/destinations';
 import { profile } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
@@ -19,7 +19,7 @@ const dialogs = [aboutMe, ...planets].filter(({ id }) => id !== 'experience');
   <main class="cover">
     <Sky />
     <Monster />
-    <Meteor />
+    <Visitors />
     <Orbits />
     <Navigation />
     <Identity />

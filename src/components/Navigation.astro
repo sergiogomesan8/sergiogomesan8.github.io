@@ -32,7 +32,7 @@ import { profile } from '../data/profile';
     display: flex;
     align-items: center;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: clamp(12px, 0.8vw, 20px);
     line-height: 1;
     isolation: isolate;
   }
@@ -42,12 +42,17 @@ import { profile } from '../data/profile';
     z-index: 1;
     top: max(clamp(14px, 2.8vh, 32px), env(safe-area-inset-top));
     right: max(clamp(14px, 2.5vw, 48px), env(safe-area-inset-right));
-    height: 56px;
-    padding: 0 8px 0 12px;
+    height: max(56px, 4.67em);
+    padding: 0 0.67em 0 1em;
+  }
+  /* Phones on their side: the planets need the top of the screen. */
+  :global([data-short]) nav {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
   }
 
   a {
-    padding: 16px 15px;
+    padding: 1.33em 1.25em;
     text-decoration: none;
   }
   a:hover {
@@ -93,18 +98,22 @@ import { profile } from '../data/profile';
 
   .lock {
     position: relative;
-    gap: 9px;
-    min-width: 148px;
-    height: 40px;
-    margin-left: 6px;
-    padding: 0 16px 0 9px;
+    gap: 0.8em;
+    min-width: 13.4em;
+    height: max(40px, 3.6em);
+    margin-left: 0.5em;
+    padding: 0 1.45em 0 0.8em;
     border: 0;
     background: none;
     color: var(--ink);
-    font-size: 11px;
+    font-size: 0.92em;
     white-space: nowrap;
   }
-  @media (max-width: 600px) {
+  .lock svg {
+    width: max(24px, 2.18em);
+    height: auto;
+  }
+  @media (max-width: 600px), (max-height: 499px) {
     .lock {
       min-width: 0;
       padding: 0 8px;
