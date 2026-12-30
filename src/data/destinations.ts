@@ -30,3 +30,6 @@ export const planets: Planet[] = [
   { id: 'experience', label: 'Experience', accent: '#FFB02E', background: '#B01440', image: 'planet-timeline', orbit: 2, size: 158, labelTop: '92%', start: 0.64 },
   { id: 'practices', label: 'Practices', accent: '#D4FF3A', background: '#3214C8', image: 'planet-practices', orbit: 3, size: 152, labelTop: '90%', start: 0.89 },
 ];
+
+/** The destinations that live further down the page, in order. The rest open over it. */
+export const sections: Destination[] = ['experience', 'projects'].flatMap((id) => planets.filter((planet) => planet.id === id));
