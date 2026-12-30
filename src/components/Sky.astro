@@ -94,6 +94,10 @@ const stars = [
     bottom: calc(-75px * var(--scenery-scale));
     width: calc(800px * var(--scenery-scale));
   }
+  /* Lower on phones, so its edge does not cross the name. */
+  :global([data-layout='tall']) .horizon {
+    bottom: calc(-190px * var(--scenery-scale));
+  }
   .horizon img {
     width: 100%;
   }
