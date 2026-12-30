@@ -1,4 +1,3 @@
-/** Opens a destination from the planet that was clicked, as if flying into it. */
 for (const planet of document.querySelectorAll<HTMLElement>('[data-destination]')) {
   planet.addEventListener('click', () => {
     const destination = document.getElementById(planet.dataset.destination ?? '');

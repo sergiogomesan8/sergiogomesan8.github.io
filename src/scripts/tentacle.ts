@@ -38,7 +38,6 @@ const FLICK_SECONDS = 1.1;
 
 export const random = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** A tentacle with its own rhythm: no two of them, or two visits, move alike. */
 export function createTentacle(shape: TentacleShape): Tentacle {
   const { length, joints } = measure(shape.pose);
   return {
@@ -55,36 +54,36 @@ export function createTentacle(shape: TentacleShape): Tentacle {
   };
 }
 
-export function drawTentacle(ctx: CanvasRenderingContext2D, tentacle: Tentacle, time: number) {
+export function drawTentacle(context: CanvasRenderingContext2D, tentacle: Tentacle, time: number) {
   const { back, belly, fold, shine, suckers } = outline(tentacle, time);
 
-  const skin = ctx.createLinearGradient(...back[2], ...back[11]);
+  const skin = context.createLinearGradient(...back[2], ...back[11]);
   skin.addColorStop(0, SKIN_SHADE);
   skin.addColorStop(0.5, SKIN);
 
-  fill(ctx, back, belly, skin);
-  fill(ctx, fold, belly, BELLY);
-  fill(ctx, suckers.map(({ at }) => at), belly, BELLY_SHADE);
-  stroke(ctx, fold, FOLD, 2.4);
-  stroke(ctx, shine.slice(3, 32), SKIN_LIGHT, 3.4);
+  fill(context, back, belly, skin);
+  fill(context, fold, belly, BELLY);
+  fill(context, suckers.map(({ at }) => at), belly, BELLY_SHADE);
+  stroke(context, fold, FOLD, 2.4);
+  stroke(context, shine.slice(3, 32), SKIN_LIGHT, 3.4);
 
-  ctx.fillStyle = 'rgba(201, 71, 154, .75)';
+  context.fillStyle = 'rgba(201, 71, 154, .75)';
   for (let i = 3; i < JOINTS - 3; i += 2) {
     const spot = mix(back[i], fold[i], 0.45 + 0.3 * Math.sin(i * 7.3));
-    dot(ctx, spot, 1.2 + 0.9 * Math.abs(Math.sin(i * 3.1)));
+    dot(context, spot, 1.2 + 0.9 * Math.abs(Math.sin(i * 3.1)));
   }
 
   for (let i = 3; i < JOINTS - 1; i += 2.6) {
     const { at, width, angle } = suckers[Math.round(i)];
-    dot(ctx, at, width * 0.26, width * 0.19, angle, '#D9B0FF');
-    ctx.strokeStyle = '#A81E74';
-    ctx.lineWidth = Math.max(1, width * 0.07);
-    ctx.stroke();
-    dot(ctx, at, width * 0.11, width * 0.08, angle, '#7E4BE0');
+    dot(context, at, width * 0.26, width * 0.19, angle, '#D9B0FF');
+    context.strokeStyle = '#A81E74';
+    context.lineWidth = Math.max(1, width * 0.07);
+    context.stroke();
+    dot(context, at, width * 0.11, width * 0.08, angle, '#7E4BE0');
   }
 
   // The base stays open so it melts into the body.
-  stroke(ctx, [...back.slice(1), ...belly.slice(1).reverse()], INK, 7);
+  stroke(context, [...back.slice(1), ...belly.slice(1).reverse()], INK, 7);
 }
 
 function outline(tentacle: Tentacle, time: number) {
@@ -121,7 +120,6 @@ function outline(tentacle: Tentacle, time: number) {
   return { back, belly, fold, shine, suckers };
 }
 
-/** Every now and then, and never on a fixed beat, a tentacle gives a sudden flick. */
 function flickStrength(tentacle: Tentacle, time: number): number {
   if (time > tentacle.nextFlick + FLICK_SECONDS) {
     tentacle.nextFlick = time + random(0.6, 5);
@@ -169,28 +167,28 @@ const closestTurn = (angle: number, previous: number) => angle - 2 * Math.PI * M
 
 const mix = (a: Point, b: Point, amount: number): Point => [a[0] + (b[0] - a[0]) * amount, a[1] + (b[1] - a[1]) * amount];
 
-function trace(ctx: CanvasRenderingContext2D, points: Point[]) {
-  ctx.beginPath();
-  for (const point of points) ctx.lineTo(...point);
+function trace(context: CanvasRenderingContext2D, points: Point[]) {
+  context.beginPath();
+  for (const point of points) context.lineTo(...point);
 }
 
-function fill(ctx: CanvasRenderingContext2D, side: Point[], otherSide: Point[], color: string | CanvasGradient) {
-  trace(ctx, [...side, ...[...otherSide].reverse()]);
-  ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
+function fill(context: CanvasRenderingContext2D, side: Point[], otherSide: Point[], color: string | CanvasGradient) {
+  trace(context, [...side, ...[...otherSide].reverse()]);
+  context.closePath();
+  context.fillStyle = color;
+  context.fill();
 }
 
-function stroke(ctx: CanvasRenderingContext2D, points: Point[], color: string, width: number) {
-  trace(ctx, points);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-  ctx.stroke();
+function stroke(context: CanvasRenderingContext2D, points: Point[], color: string, width: number) {
+  trace(context, points);
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.stroke();
 }
 
-function dot(ctx: CanvasRenderingContext2D, [x, y]: Point, rx: number, ry = rx, angle = 0, color?: string) {
-  ctx.beginPath();
-  ctx.ellipse(x, y, rx, ry, angle, 0, 2 * Math.PI);
-  if (color) ctx.fillStyle = color;
-  ctx.fill();
+function dot(context: CanvasRenderingContext2D, [x, y]: Point, rx: number, ry = rx, angle = 0, color?: string) {
+  context.beginPath();
+  context.ellipse(x, y, rx, ry, angle, 0, 2 * Math.PI);
+  if (color) context.fillStyle = color;
+  context.fill();
 }

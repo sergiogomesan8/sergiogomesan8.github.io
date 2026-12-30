@@ -1,4 +1,3 @@
-/** Freezes the sky on the colour of the moment and remembers it for the next visit. */
 const STORAGE_KEY = 'sky-locked-at';
 
 const root = document.documentElement;
@@ -14,8 +13,7 @@ function render() {
   if (label) label.textContent = action;
 }
 
-/** Milliseconds into the colour cycle right now. */
-function cyclePosition(): number {
+function cyclePositionInMilliseconds(): number {
   const [animation] = layer?.getAnimations() ?? [];
   const { delay = 0, duration = 0 } = animation?.effect?.getTiming() ?? {};
   return (Number(animation?.currentTime ?? 0) - delay) % Number(duration);
@@ -27,7 +25,7 @@ button?.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
   } else {
     root.dataset.sky = 'locked';
-    localStorage.setItem(STORAGE_KEY, String(Math.round(cyclePosition())));
+    localStorage.setItem(STORAGE_KEY, String(Math.round(cyclePositionInMilliseconds())));
   }
   render();
 });

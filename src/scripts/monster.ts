@@ -38,17 +38,16 @@ interface Visit {
   stay: number;
   phases: [number, number, number];
   tentacles: Tentacle[];
-  /** When each eye blinks next: they do it on their own. */
   blinks: number[];
 }
 
 export function haunt(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const context = canvas.getContext('2d');
+  if (!context) return;
 
   const body = loadImage(canvas.dataset.body);
   const eyelids = loadImage(canvas.dataset.eyelids);
-  const grain = createGrain(ctx);
+  const grain = createGrain(context);
 
   let side: Side | undefined;
 
@@ -86,20 +85,20 @@ export function haunt(canvas: HTMLCanvasElement) {
     const { sin } = Math;
     const hidden = 1 - ease(time / SLIDE) + ease((time - SLIDE - stay) / SLIDE);
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(resolution * ART_SCALE, resolution * ART_SCALE);
-    ctx.lineJoin = ctx.lineCap = 'round';
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.scale(resolution * ART_SCALE, resolution * ART_SCALE);
+    context.lineJoin = context.lineCap = 'round';
 
     // Drifts and breathes around a point outside the screen, so the cut never shows.
-    ctx.translate(-72 - 560 * hidden + 11 * sin(time * 0.8 + a) + 6 * sin(time * 1.7 + b), 440 + 9 * sin(time * 0.95 + c) + 5 * sin(time * 2.1 + a));
-    ctx.rotate((2.2 * sin(time * 0.7 + b) + 1.2 * sin(time * 1.9 + c) - 7 * hidden) * (Math.PI / 180));
+    context.translate(-72 - 560 * hidden + 11 * sin(time * 0.8 + a) + 6 * sin(time * 1.7 + b), 440 + 9 * sin(time * 0.95 + c) + 5 * sin(time * 2.1 + a));
+    context.rotate((2.2 * sin(time * 0.7 + b) + 1.2 * sin(time * 1.9 + c) - 7 * hidden) * (Math.PI / 180));
     const breath = 1 + 0.016 * sin(time * 2 + a);
-    ctx.scale(breath, 1 / breath);
-    ctx.translate(60, -290);
+    context.scale(breath, 1 / breath);
+    context.translate(60, -290);
 
-    for (const tentacle of tentacles) drawTentacle(ctx, tentacle, time);
-    if (isReady(body)) ctx.drawImage(body, BODY.x, BODY.y, BODY.width, BODY.height);
+    for (const tentacle of tentacles) drawTentacle(context, tentacle, time);
+    if (isReady(body)) context.drawImage(body, BODY.x, BODY.y, BODY.width, BODY.height);
 
     EYES.forEach((eye, i) => {
       if (time > blinks[i] + BLINK) blinks[i] = time + random(0.8, 5);
@@ -107,23 +106,22 @@ export function haunt(canvas: HTMLCanvasElement) {
     });
 
     // Printed-paper grain, only over what is already painted.
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-atop';
-    ctx.fillStyle = grain;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.globalCompositeOperation = 'source-over';
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.globalCompositeOperation = 'source-atop';
+    context.fillStyle = grain;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.globalCompositeOperation = 'source-over';
   };
 
   const closeEye = ({ x, y, radius }: (typeof EYES)[number]) => {
     const ratio = eyelids.naturalWidth / BODY.width;
     const size = 2 * radius;
-    ctx.drawImage(eyelids, (x - radius - BODY.x) * ratio, (y - radius - BODY.y) * ratio, size * ratio, size * ratio, x - radius, y - radius, size, size);
+    context.drawImage(eyelids, (x - radius - BODY.x) * ratio, (y - radius - BODY.y) * ratio, size * ratio, size * ratio, x - radius, y - radius, size, size);
   };
 
   setTimeout(appear, FIRST_VISIT * 1000);
 }
 
-/** Starts on the left and then usually, but not always, changes sides. */
 function nextSide(previous?: Side): Side {
   if (!previous) return 'left';
   const other = previous === 'left' ? 'right' : 'left';
@@ -149,10 +147,10 @@ function createGrain(target: CanvasRenderingContext2D): CanvasPattern {
   const size = 160;
   const tile = document.createElement('canvas');
   tile.width = tile.height = size;
-  const ctx = tile.getContext('2d')!;
+  const context = tile.getContext('2d')!;
   for (let i = 0; i < 5200; i++) {
-    ctx.fillStyle = Math.random() < 0.5 ? 'rgba(20, 8, 40, .11)' : 'rgba(255, 255, 255, .07)';
-    ctx.fillRect(Math.random() * size, Math.random() * size, 1.4, 1.4);
+    context.fillStyle = Math.random() < 0.5 ? 'rgba(20, 8, 40, .11)' : 'rgba(255, 255, 255, .07)';
+    context.fillRect(Math.random() * size, Math.random() * size, 1.4, 1.4);
   }
   return target.createPattern(tile, 'repeat')!;
 }

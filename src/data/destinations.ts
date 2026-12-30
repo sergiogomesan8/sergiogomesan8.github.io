@@ -1,9 +1,7 @@
 export interface Destination {
   id: string;
   label: string;
-  /** Accent for the label on hover. */
   accent: string;
-  /** Fills the screen when you travel there. */
   background: string;
   image: string;
 }
