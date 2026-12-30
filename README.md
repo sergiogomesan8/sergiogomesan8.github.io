@@ -20,6 +20,7 @@ npm run build    # type-checks and builds into dist/
 | Planets and sections | `src/data/destinations.ts` |
 | Experience | `src/data/experience.ts`, and `src/scripts/journey.ts` for the ship and its route |
 | Projects | `src/data/projects.ts` |
+| Menu | `src/components/Navigation.astro`, and `src/scripts/current-section.ts` for the section it marks |
 | Orbits | `src/lib/orbits.ts` |
 | Sky colours and their timing | `src/styles/global.css` |
 | The monster | `src/scripts/monster.ts`, `src/scripts/tentacle.ts` |
@@ -32,7 +33,7 @@ The reasons behind the design are in [docs/design.md](docs/design.md).
 
 - The sky travels through three colours in 96 seconds. **Lock color** freezes it and remembers the choice.
 - Hovering or focusing a planet stops the orbits; selecting it travels to its section.
-- Scrolling down from the cover, night falls, a small ship flies through my experience, and my projects come next.
+- Scrolling down from the cover, the same sky darkens, a small ship flies through my experience, and my projects come next.
 - With "reduce motion" turned on in the system, everything stays still.
 
 ## Deploy

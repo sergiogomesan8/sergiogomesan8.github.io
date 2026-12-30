@@ -1,11 +1,8 @@
 ---
 import { experience } from '../data/experience';
-import NightSky from './NightSky.astro';
 ---
 
 <section id="experience" class="experience" aria-labelledby="experience-title" tabindex="-1">
-  <NightSky />
-
   <h2 id="experience-title">Experience</h2>
 
   <div class="journey" data-journey>
@@ -65,26 +62,10 @@ import NightSky from './NightSky.astro';
 
 <style>
   .experience {
-    --dusk: 60vh;
     position: relative;
-    z-index: 1;
-    margin-top: var(--dusk);
-    padding: clamp(70px, 12vh, 120px) 0 40px;
+    padding: clamp(100px, 13vh, 120px) 0 40px;
     overflow-x: clip;
-    background: var(--night);
-    /* Covers the fraction of a pixel where the pinned cover would show below the section. */
-    box-shadow: 0 2px var(--night);
     outline: none;
-  }
-
-  /* Night falls over the pinned cover as the section comes up. */
-  .experience::before {
-    content: '';
-    position: absolute;
-    inset: auto 0 calc(100% - 1px);
-    height: var(--dusk);
-    background: linear-gradient(#0b053000, #0b053030 20%, #0b053090 48%, #0b0530d8 74%, var(--night));
-    pointer-events: none;
   }
 
   h2,

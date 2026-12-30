@@ -1,13 +1,22 @@
 ---
+import { sections } from '../data/destinations';
 import { profile } from '../data/profile';
 ---
 
-<nav class="pill" aria-label="Links">
+<nav class="pill" aria-label="Main">
   <span class="skin violet"></span>
   <span class="skin orange sky-layer" data-phase="orange"></span>
   <span class="skin blue sky-layer" data-phase="blue"></span>
 
-  {profile.links.map(({ label, href }) => <a href={href}>{label}</a>)}
+  {sections.map(({ id, label }) => <a href={`#${id}`} data-destination={id} data-section-link>{label}</a>)}
+  {
+    profile.links.map(({ label, href, icon }) => (
+      <a href={href} aria-label={label}>
+        <span class="link-label">{label}</span>
+        <svg class="link-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+      </a>
+    ))
+  }
 
   <button class="pill lock" type="button" aria-label="Lock color" data-sky-lock>
     <span class="skin violet"></span>
@@ -24,6 +33,7 @@ import { profile } from '../data/profile';
 </nav>
 
 <script>
+  import '../scripts/current-section';
   import '../scripts/sky-lock';
 </script>
 
@@ -38,8 +48,8 @@ import { profile } from '../data/profile';
   }
 
   nav {
-    position: absolute;
-    z-index: 1;
+    position: fixed;
+    z-index: 2;
     top: max(clamp(14px, 2.8vh, 32px), env(safe-area-inset-top));
     right: max(clamp(14px, 2.5vw, 48px), env(safe-area-inset-right));
     height: max(56px, 4.67em);
@@ -58,6 +68,18 @@ import { profile } from '../data/profile';
   a:hover {
     text-decoration: underline;
     text-underline-offset: 6px;
+  }
+  a[aria-current] {
+    text-decoration: underline 2px var(--cyan);
+    text-underline-offset: 8px;
+  }
+  .link-icon {
+    display: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   /* One background per sky colour; they fade together with the sky. */
@@ -118,8 +140,15 @@ import { profile } from '../data/profile';
       min-width: 0;
       padding: 0 8px;
     }
-    .lock [data-sky-lock-label] {
+    .lock [data-sky-lock-label],
+    .link-label {
       display: none;
+    }
+    .link-icon {
+      display: block;
+    }
+    a {
+      padding: 12px 7px;
     }
   }
   .lock .skin {

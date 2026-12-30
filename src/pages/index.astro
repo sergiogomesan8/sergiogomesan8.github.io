@@ -8,24 +8,26 @@ import Orbits from '../components/Orbits.astro';
 import Projects from '../components/Projects.astro';
 import Sky from '../components/Sky.astro';
 import Visitors from '../components/Visitors.astro';
-import { aboutMe, planets } from '../data/destinations';
+import { aboutMe, planets, sections } from '../data/destinations';
 import { profile } from '../data/profile';
 import Layout from '../layouts/Layout.astro';
 
-const dialogs = [aboutMe, ...planets].filter(({ id }) => !['experience', 'projects'].includes(id));
+const dialogs = [aboutMe, ...planets].filter((destination) => !sections.includes(destination));
 ---
 
 <Layout title={`${profile.name} · Software Engineer`} description={`${profile.name}, ${profile.role}. Pick a planet to see how I work and what I build.`}>
+  <Sky />
+  <Navigation />
   <main class="cover">
-    <Sky />
     <Monster />
     <Visitors />
     <Orbits />
-    <Navigation />
     <Identity />
   </main>
-  <Experience />
-  <Projects />
+  <div class="sections">
+    <Experience />
+    <Projects />
+  </div>
   {dialogs.map((destination) => <Destination {...destination} />)}
 </Layout>
 
@@ -37,5 +39,19 @@ const dialogs = [aboutMe, ...planets].filter(({ id }) => !['experience', 'projec
     height: 100svh;
     overflow: hidden;
     isolation: isolate;
+  }
+
+  /* One veil for every section, so there is no edge between them. It darkens over the cover as they come up. */
+  .sections {
+    --dusk: 60vh;
+    --veil: rgb(11 5 48 / 0.62);
+    position: relative;
+    z-index: 1;
+    padding-top: var(--dusk);
+    background: linear-gradient(transparent, var(--veil) var(--dusk));
+    pointer-events: none;
+  }
+  .sections > :global(*) {
+    pointer-events: auto;
   }
 </style>

@@ -31,9 +31,14 @@ const stars = [
 </div>
 
 <style>
+  /* It stays behind the whole page. The tallest height keeps it still while a phone hides its address bar. */
   .sky {
-    position: absolute;
-    inset: 0;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
     pointer-events: none;
   }
 
@@ -66,12 +71,12 @@ const stars = [
   .horizon {
     position: absolute;
     right: calc(-160px * var(--scenery-scale));
-    bottom: calc(-75px * var(--scenery-scale));
+    bottom: calc(100lvh - 100svh - 75px * var(--scenery-scale));
     width: calc(800px * var(--scenery-scale));
   }
   /* Lower on phones, so its edge does not cross the name. */
   :global([data-layout='tall']) .horizon {
-    bottom: calc(-190px * var(--scenery-scale));
+    bottom: calc(100lvh - 100svh - 190px * var(--scenery-scale));
   }
   .horizon img {
     width: 100%;

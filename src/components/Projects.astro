@@ -1,12 +1,9 @@
 ---
 import { projects } from '../data/projects';
-import NightSky from './NightSky.astro';
 import ProjectIcon from './ProjectIcon.astro';
 ---
 
 <section id="projects" class="projects" aria-labelledby="projects-title" tabindex="-1" data-projects>
-  <NightSky />
-
   <div class="page" data-project-list>
     <h2 id="projects-title">Projects</h2>
     <ul class="grid">
@@ -78,27 +75,19 @@ import ProjectIcon from './ProjectIcon.astro';
 <style>
   .projects {
     --border: 1px solid #43358f;
-    --surface: #130943;
+    --surface: rgb(19 9 67 / 0.72);
     --muted: #d5ccff;
     --link: #7df7ff;
     position: relative;
-    z-index: 1;
     min-height: 100vh;
-    background: var(--night);
-    /* Covers the fraction of a pixel where the pinned cover would show below the section. */
-    box-shadow: 0 2px var(--night);
     outline: none;
-  }
-  /* A project fills the width, so the stars would sit behind its text. */
-  .projects:has([data-project]:not([hidden])) :global(.star) {
-    display: none;
   }
 
   .page {
     position: relative;
     max-width: 1280px;
     margin: 0 auto;
-    padding: clamp(70px, 12vh, 120px) 40px 120px;
+    padding: clamp(100px, 13vh, 120px) 40px 120px;
   }
 
   h2,
@@ -287,7 +276,7 @@ import ProjectIcon from './ProjectIcon.astro';
 
   @media (max-width: 800px) {
     .page {
-      padding: 70px 18px 80px;
+      padding: 100px 18px 80px;
     }
     #projects-title {
       margin-bottom: 32px;
