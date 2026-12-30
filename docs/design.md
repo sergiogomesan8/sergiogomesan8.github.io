@@ -6,6 +6,8 @@ What makes the cover what it is, and why. Changing anything here is Sergio's cal
 
 The page is not a classic home with a menu: it is a small solar system. Sergio sits in the middle and the sections orbit around him as planets. Choosing one travels to it, with its colour spreading from the planet until it fills the screen.
 
+The page is long: the cover is the first screen, and scrolling down slides the sections over it. The first one is the experience, and the Timeline planet scrolls to it.
+
 It should look drawn, vivid and slightly futuristic. It should not look childish, like an ad, like a grid of cards, or like a template with another name on it.
 
 ## Approved, leave as is
@@ -17,12 +19,15 @@ It should look drawn, vivid and slightly futuristic. It should not look childish
 - **Name and role** at the bottom left, links at the top right.
 - **Typeface**: Michroma, with a dark outline over the drawings so it always reads.
 
+- **The experience**: a curved route on a night sky with a small planet for each job, years only, oldest first, and a small ship that flies down it towards the present as you scroll. The way travelled lights up in cyan.
+
 ## Tried and discarded
 
 - The screen, or a light, following the cursor.
 - A black hole, or his name in big letters, in the centre.
 - A trail of many colours behind the meteor.
 - Washed-out colours.
+- For the experience: the meteor and its fire as the line, layers of colour with huge years, one planet in phases along an orbit, and a straight line.
 - A Gherkin scenario as the cover. The idea is worth keeping for **How I work**.
 
 ## Rules behind the scene
