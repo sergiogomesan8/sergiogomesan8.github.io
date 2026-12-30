@@ -1,0 +1,190 @@
+---
+import { aboutMe, planets } from '../data/destinations';
+import { art } from '../lib/asset';
+import { tallOrbits, wideOrbits } from '../lib/orbits';
+
+const LAP = 72;
+---
+
+<div class="orbits" style={`--lap: ${LAP}s`}>
+  <svg class="rings" width="1" height="1" aria-hidden="true">
+    <defs>
+      <linearGradient id="ring" x1="-520" y1="110" x2="520" y2="-110" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7DF7FF"></stop>
+        <stop offset=".5" stop-color="#D9CCFF"></stop>
+        <stop offset="1" stop-color="#FFB0E6"></stop>
+      </linearGradient>
+    </defs>
+    <g class="wide">{wideOrbits.map((path) => <><path class="glow" d={path} /><path d={path} /></>)}</g>
+    <g class="tall">{tallOrbits.map((path) => <><path class="glow" d={path} /><path d={path} /></>)}</g>
+  </svg>
+
+  <button class="planet me" type="button" data-destination={aboutMe.id} style={`--accent: ${aboutMe.accent}; --label-top: 95%`}>
+    <img src={art(aboutMe.image)} alt="" draggable="false" />
+    <span class="label">{aboutMe.label}</span>
+  </button>
+
+  {
+    planets.map(({ id, label, accent, image, orbit, size, labelTop, start }) => (
+      <div
+        class="orbit"
+        style={`--wide: path('${wideOrbits[orbit]}'); --tall: path('${tallOrbits[orbit]}'); --size: ${size}px; animation-delay: ${(-start * LAP).toFixed(1)}s`}
+      >
+        <div class="depth" style="animation-delay: inherit">
+          <button class="planet" type="button" data-destination={id} style={`--accent: ${accent}; --label-top: ${labelTop}`}>
+            <img src={art(image)} alt="" draggable="false" />
+            <span class="label">{label}</span>
+          </button>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import '../scripts/travel';
+</script>
+
+<style>
+  /* A zero-sized box in the middle of the screen: every orbit is drawn around it. */
+  .orbits {
+    position: absolute;
+    left: 53.9%;
+    top: 43.3%;
+    width: 0;
+    height: 0;
+    transform: scale(var(--scale));
+  }
+  :global([data-layout='tall']) .orbits {
+    left: 50%;
+    top: 46%;
+  }
+
+  .rings {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: url(#ring);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  .rings .glow {
+    stroke-width: 7;
+    opacity: 0.26;
+  }
+  :global([data-layout='wide']) .rings .tall,
+  :global([data-layout='tall']) .rings .wide {
+    display: none;
+  }
+
+  .orbit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    offset-path: var(--wide);
+    offset-rotate: 0deg;
+    animation: travel var(--lap) linear infinite, layer var(--lap) linear infinite;
+  }
+  :global([data-layout='tall']) .orbit {
+    offset-path: var(--tall);
+  }
+
+  .depth {
+    width: 100%;
+    height: 100%;
+    animation: depth var(--lap) ease-in-out infinite;
+  }
+
+  .planet {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .planet img {
+    width: 126.67%;
+    height: 126.67%;
+    margin: -13.33%;
+  }
+
+  .me {
+    position: absolute;
+    z-index: 2;
+    left: -123px;
+    top: -191px;
+    width: 246px;
+    height: 327px;
+    border-radius: 24px;
+  }
+  .me img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    animation: float 7s ease-in-out infinite;
+  }
+
+  /* The scene shrinks on small screens, but the labels never go below 12px. */
+  .label {
+    position: absolute;
+    left: 50%;
+    top: var(--label-top);
+    transform: translateX(-50%);
+    font-size: max(15px, 12px / var(--scale));
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    -webkit-text-stroke: 5px var(--ink);
+    paint-order: stroke fill;
+  }
+
+  .planet:focus-visible {
+    transform: scale(1.14);
+  }
+  .orbits:has(.planet:focus-visible) :is(.orbit, .depth) {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .planet:hover {
+      transform: scale(1.14);
+    }
+    .planet:hover .label {
+      color: var(--accent);
+    }
+    .orbits:has(.planet:hover) :is(.orbit, .depth) {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes travel {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+  /* In front of me for the first half of the lap, behind for the second. */
+  @keyframes layer {
+    0%, 49.9% { z-index: 3; }
+    50%, 100% { z-index: 1; }
+  }
+  @keyframes depth {
+    0%, 50%, 100% { scale: 0.92; }
+    25% { scale: 1.12; }
+    75% { scale: 0.78; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit,
+    .depth {
+      animation-play-state: paused;
+    }
+    .me img {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import { art } from '../lib/asset';
+---
+
+<canvas class="monster" aria-hidden="true" data-monster data-body={art('monster-body')} data-eyelids={art('monster-eyelids')}></canvas>
+
+<script>
+  import { haunt } from '../scripts/monster';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-monster]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !calm) haunt(canvas);
+</script>
+
+<style>
+  .monster {
+    position: absolute;
+    left: 0;
+    top: calc(50% + (var(--shift, 0) - 300) * 1px * var(--scenery-scale));
+    width: 440px;
+    height: 680px;
+    transform: scale(var(--scenery-scale));
+    transform-origin: 0 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .monster[data-side='right'] {
+    left: 100%;
+    transform: scale(calc(var(--scenery-scale) * -1), var(--scenery-scale));
+  }
+  .monster[data-side] {
+    visibility: visible;
+  }
+</style>

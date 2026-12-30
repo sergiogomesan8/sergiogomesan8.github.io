@@ -1,0 +1,59 @@
+---
+import { art } from '../lib/asset';
+
+const FRAMES = 6;
+const LOOP = 0.72;
+const frames = Array.from({ length: FRAMES }, (_, i) => ({
+  image: `meteor-flame-${i}`,
+  delay: (i / FRAMES - 1) * LOOP,
+}));
+---
+
+<div class="meteor" aria-hidden="true" style={`--loop: ${LOOP}s`}>
+  {frames.map(({ image, delay }) => <img class="flame" src={art(image)} alt="" style={`animation-delay: ${delay.toFixed(2)}s`} />)}
+  <img src={art('meteor-rock')} alt="" />
+</div>
+
+<style>
+  .meteor {
+    position: absolute;
+    left: calc(-35px * var(--scenery-scale));
+    top: calc(-64px * var(--scenery-scale));
+    width: calc(740px * var(--scenery-scale));
+    aspect-ratio: 74 / 35;
+    pointer-events: none;
+    animation: shake 1.9s ease-in-out infinite;
+  }
+
+  .meteor img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Hand-drawn style: the frames swap without blending. */
+  .flame {
+    opacity: 0;
+    animation: frame var(--loop) linear infinite;
+  }
+  .flame:first-child {
+    opacity: 1;
+  }
+
+  @keyframes frame {
+    0%, 16.65% { opacity: 1; }
+    16.67%, 100% { opacity: 0; }
+  }
+  @keyframes shake {
+    30% { transform: translate(-2px, 1.4px); }
+    62% { transform: translate(1.6px, -1.2px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .meteor,
+    .flame {
+      animation: none;
+    }
+  }
+</style>

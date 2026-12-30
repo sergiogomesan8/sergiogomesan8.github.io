@@ -1,0 +1,57 @@
+---
+import '@fontsource/michroma';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL('og.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0530" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Runs before the first paint so the scene never jumps.
+      (() => {
+        const root = document.documentElement;
+        const fit = () => {
+          const { innerWidth: w, innerHeight: h } = window;
+          const tall = w / h < 0.85;
+          const scale = tall ? Math.min(w / 680, h / 1240) : Math.min(w / 1280, h / 860);
+          root.dataset.layout = tall ? 'tall' : 'wide';
+          root.style.setProperty('--scale', scale);
+          root.style.setProperty('--scenery-scale', tall ? Math.min(Math.max(w / 700, 0.5), 0.9) : scale);
+        };
+        fit();
+        addEventListener('resize', fit);
+
+        const lockedAt = localStorage.getItem('sky-locked-at');
+        if (lockedAt !== null) {
+          root.dataset.sky = 'locked';
+          root.style.setProperty('--sky-offset', `${-lockedAt}ms`);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

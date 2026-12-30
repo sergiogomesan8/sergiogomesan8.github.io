@@ -1,0 +1,34 @@
+---
+import Destination from '../components/Destination.astro';
+import Identity from '../components/Identity.astro';
+import Meteor from '../components/Meteor.astro';
+import Monster from '../components/Monster.astro';
+import Navigation from '../components/Navigation.astro';
+import Orbits from '../components/Orbits.astro';
+import Sky from '../components/Sky.astro';
+import { aboutMe, planets } from '../data/destinations';
+import { profile } from '../data/profile';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={`${profile.name} · Software Engineer`} description={`${profile.name}, ${profile.role}. Pick a planet to see how I work and what I build.`}>
+  <main class="cover">
+    <Sky />
+    <Monster />
+    <Meteor />
+    <Orbits />
+    <Navigation />
+    <Identity />
+  </main>
+  {[aboutMe, ...planets].map((destination) => <Destination {...destination} />)}
+</Layout>
+
+<style>
+  .cover {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+</style>

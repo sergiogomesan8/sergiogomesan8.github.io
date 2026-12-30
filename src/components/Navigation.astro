@@ -1,0 +1,121 @@
+---
+import { profile } from '../data/profile';
+---
+
+<nav class="pill" aria-label="Links">
+  <span class="skin violet"></span>
+  <span class="skin orange sky-layer" data-phase="orange"></span>
+  <span class="skin blue sky-layer" data-phase="blue"></span>
+
+  {profile.links.map(({ label, href }) => <a href={href}>{label}</a>)}
+
+  <button class="pill lock" type="button" aria-label="Lock color" data-sky-lock>
+    <span class="skin violet"></span>
+    <span class="skin orange sky-layer" data-phase="orange"></span>
+    <span class="skin blue sky-layer" data-phase="blue"></span>
+    <svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M17 17L17 3A14 14 0 0 1 29.1 24Z" fill="#1E7BFF"></path>
+      <path d="M17 17L29.1 24A14 14 0 0 1 4.9 24Z" fill="#FF8A2A"></path>
+      <path d="M17 17L4.9 24A14 14 0 0 1 17 3Z" fill="#A02BFF"></path>
+      <circle cx="17" cy="17" r="14" fill="none" stroke="#0B0526" stroke-width="3"></circle>
+    </svg>
+    <span data-sky-lock-label>Lock color</span>
+  </button>
+</nav>
+
+<script>
+  import '../scripts/sky-lock';
+</script>
+
+<style>
+  .pill {
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1;
+    isolation: isolate;
+  }
+
+  nav {
+    position: absolute;
+    z-index: 1;
+    top: max(clamp(14px, 2.8vh, 32px), env(safe-area-inset-top));
+    right: max(clamp(14px, 2.5vw, 48px), env(safe-area-inset-right));
+    height: 56px;
+    padding: 0 8px 0 12px;
+  }
+
+  a {
+    padding: 16px 15px;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  /* One background per sky colour; they fade together with the sky. */
+  .skin {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2px solid transparent;
+    border-radius: inherit;
+  }
+  .violet {
+    --from: #35f2ff;
+    --middle: #8a5cff;
+    --to: #ff2fa0;
+    --surface: #130736;
+    --lock: linear-gradient(90deg, #35f2ff, #a98bff);
+  }
+  .orange {
+    --from: #ff4fd0;
+    --middle: #ff7a2a;
+    --to: #ffd43a;
+    --surface: #22062e;
+    --lock: linear-gradient(90deg, #ff8ad8, #ffc23a);
+  }
+  .blue {
+    --from: #2cf0f0;
+    --middle: #2b8cff;
+    --to: #ff4fe0;
+    --surface: #04123a;
+    --lock: linear-gradient(90deg, #3df5e6, #6fb4ff);
+  }
+  nav > .skin {
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(90deg, var(--from), var(--middle) 50%, var(--to)) border-box;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--middle) 56%, transparent);
+  }
+
+  .lock {
+    position: relative;
+    gap: 9px;
+    min-width: 148px;
+    height: 40px;
+    margin-left: 6px;
+    padding: 0 16px 0 9px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  /* Phones only have room for the icon. */
+  @media (max-width: 600px) {
+    .lock {
+      min-width: 0;
+      padding: 0 8px;
+    }
+    .lock [data-sky-lock-label] {
+      display: none;
+    }
+  }
+  .lock .skin {
+    border: 0;
+    background: var(--lock);
+  }
+</style>

@@ -1,0 +1,112 @@
+:root {
+  --ink: #0b0526;
+  --night: #0b0530;
+  --cyan: #35f2ff;
+  --lilac: #a98bff;
+  --focus: #e4ff3a;
+
+  /* Set by the script in Layout.astro. */
+  --scale: 1;
+  --scenery-scale: 1;
+
+  /* One full trip through the violet, orange and blue skies. */
+  --sky-cycle: 96s;
+  --sky-offset: 0s;
+  --sky-state: running;
+}
+
+:root[data-sky='locked'] {
+  --sky-state: paused;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: #fff;
+  font-family: Michroma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/*
+ * Sky cycle. Each layer fades in over the previous one and hides once the next
+ * one covers it: violet (dark, light) > orange (light, dark) > blue (dark, light).
+ */
+.sky-layer {
+  opacity: 0;
+  animation: var(--sky-cycle) ease-in-out var(--sky-offset) infinite both;
+  animation-play-state: var(--sky-state);
+}
+.sky-layer[data-phase='violet-light'] { animation-name: violet-light; }
+.sky-layer[data-phase='orange-light'] { animation-name: orange-light; }
+.sky-layer[data-phase='orange-dark'] { animation-name: orange-dark; }
+.sky-layer[data-phase='blue-dark'] { animation-name: blue-dark; }
+.sky-layer[data-phase='blue-light'] { animation-name: blue-light; }
+/* Pieces with one version per colour instead of a dark and a light one. */
+.sky-layer[data-phase='orange'] { animation-name: orange; }
+.sky-layer[data-phase='blue'] { animation-name: blue; }
+
+@keyframes violet-light {
+  0%, 4.17% { opacity: 0; }
+  16.67%, 33.33% { opacity: 1; }
+  33.35%, 100% { opacity: 0; }
+}
+@keyframes orange-light {
+  0%, 20.83% { opacity: 0; }
+  33.33%, 50% { opacity: 1; }
+  50.02%, 100% { opacity: 0; }
+}
+@keyframes orange-dark {
+  0%, 37.5% { opacity: 0; }
+  50%, 66.67% { opacity: 1; }
+  66.69%, 100% { opacity: 0; }
+}
+@keyframes blue-dark {
+  0%, 54.17% { opacity: 0; }
+  66.67%, 83.33% { opacity: 1; }
+  83.35%, 100% { opacity: 0; }
+}
+@keyframes blue-light {
+  0%, 70.83% { opacity: 0; }
+  83.33%, 87.5% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes orange {
+  0%, 20.83% { opacity: 0; }
+  33.33%, 83.33% { opacity: 1; }
+  83.35%, 100% { opacity: 0; }
+}
+@keyframes blue {
+  0%, 54.17% { opacity: 0; }
+  66.67%, 87.5% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
