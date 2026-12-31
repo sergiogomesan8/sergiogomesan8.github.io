@@ -1,0 +1,78 @@
+---
+const steps = [
+  { label: 'Failing scenario', x: 240, y: 41, width: 200 },
+  { label: 'Tidy first?', x: 240, y: 111, width: 136 },
+  { label: 'Red', x: 240, y: 190, width: 84, fill: '#FF6B6B', ink: '#2B0612' },
+  { label: 'Green', x: 330, y: 332, width: 96, fill: '#4FD1A1', ink: '#04241A' },
+  { label: 'Refactor', x: 150, y: 332, width: 112, fill: '#8AB4FF', ink: '#06153A' },
+  { label: 'Commit', x: 240, y: 441, width: 112, fill: '#FFFFFF', ink: '#0B0526' },
+  { label: 'Scenario passes', x: 240, y: 515, width: 196 },
+];
+const arrows = [
+  'M240 60V92',
+  'M240 130V170',
+  'M271 197A95 95 0 0 1 334 309',
+  'M300 361A95 95 0 0 1 180 361',
+  'M146 309A95 95 0 0 1 209 197',
+  'M240 382V422',
+  'M240 460V496',
+  'M184 441H70Q40 441 40 411V141Q40 111 70 111H170',
+  'M338 515H410Q440 515 440 485V71Q440 41 410 41H342',
+];
+---
+
+<svg
+  viewBox="0 0 480 556"
+  role="img"
+  aria-label="Two loops. The outer one goes from a failing scenario to the scenario passing, and on to the next scenario. The inner one asks whether to tidy first, goes round red, green and refactor, and ends in a commit before the next cycle."
+>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z"></path>
+    </marker>
+  </defs>
+  {arrows.map((path) => <path class="arrow" d={path} />)}
+  {
+    steps.map(({ label, x, y, width, fill, ink }) => (
+      <g style={fill && `--fill: ${fill}; --text: ${ink}`}>
+        <rect x={x - width / 2} y={y - 19} width={width} height="38" rx="19" />
+        <text class="step" x={x} y={y + 5}>{label}</text>
+      </g>
+    ))
+  }
+  <text x="240" y="266">one behaviour</text>
+  <text x="240" y="286">at a time</text>
+  <text transform="translate(28 276) rotate(-90)">next cycle</text>
+  <text transform="translate(452 278) rotate(90)">next scenario</text>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .arrow {
+    fill: none;
+    stroke: #cfc6f5;
+    stroke-width: 1.6;
+    marker-end: url(#arrow);
+  }
+  marker path {
+    fill: #cfc6f5;
+  }
+  rect {
+    fill: var(--fill, #2a1f55);
+    stroke: rgb(255 255 255 / 0.28);
+  }
+  text {
+    fill: #cfc6f5;
+    font-size: 14px;
+    text-anchor: middle;
+  }
+  .step {
+    fill: var(--text, #fff);
+    font-size: 15px;
+    font-weight: 600;
+  }
+</style>

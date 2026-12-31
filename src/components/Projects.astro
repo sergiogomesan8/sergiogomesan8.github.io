@@ -1,5 +1,8 @@
 ---
+import { guides } from '../data/guides';
 import { projects } from '../data/projects';
+import { page } from '../lib/asset';
+import Card from './Card.astro';
 import ProjectIcon from './ProjectIcon.astro';
 ---
 
@@ -9,27 +12,16 @@ import ProjectIcon from './ProjectIcon.astro';
     <ul class="grid">
       {
         projects.map(({ id, name, summary, tags, icon, color }) => (
-          <li class="card">
-            <div class="card-title">
-              <ProjectIcon icon={icon} color={color} />
-              <h3>
-                <button data-open-project={id}>{name}</button>
-              </h3>
-            </div>
-            <p>{summary}</p>
-            <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
-            <div class="card-foot" aria-hidden="true">
-              <span>See details</span>
-              <span>→</span>
-            </div>
-          </li>
+          <Card {...{ icon, color, summary, tags }} action="See details">
+            <button data-open-project={id}>{name}</button>
+          </Card>
         ))
       }
     </ul>
   </div>
 
   {
-    projects.map(({ id, name, summary, tags, href, license, icon, color, install, highlights }) => (
+    projects.map(({ id, name, summary, tags, href, license, icon, color, install, highlights, guides: guideIds }) => (
       <article class="page" data-project={id} aria-labelledby={`project-${id}`} hidden>
         <button class="back" data-close-project>
           <span aria-hidden="true">←</span> All projects
@@ -61,6 +53,14 @@ import ProjectIcon from './ProjectIcon.astro';
             <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
             <h3>License</h3>
             <p>{license}</p>
+            <h3>The ideas behind it</h3>
+            <ul class="guides">
+              {guides.filter((guide) => guideIds.includes(guide.id)).map((guide) => (
+                <li>
+                  <a href={page(`how-i-work/${guide.id}/`)}>{guide.title} <span aria-hidden="true">→</span></a>
+                </li>
+              ))}
+            </ul>
           </aside>
         </div>
       </article>
@@ -129,47 +129,6 @@ import ProjectIcon from './ProjectIcon.astro';
     justify-content: center;
     gap: 26px;
   }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 330px;
-    padding: 26px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    backdrop-filter: var(--blur);
-  }
-  .card:hover,
-  .card:has(:focus-visible) {
-    background: var(--surface-hover);
-  }
-  .card-title {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .card-title h3 {
-    min-width: 0;
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  .card-title button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    text-align: left;
-    overflow-wrap: anywhere;
-  }
-  /* The whole card is clickable, while its only control stays the name. */
-  .card-title button::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-  .card p {
-    margin: 18px 0;
-  }
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -178,18 +137,6 @@ import ProjectIcon from './ProjectIcon.astro';
     font-size: 12px;
     line-height: 1.4;
   }
-  .card .tags {
-    margin-top: auto;
-  }
-  .card-foot {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: var(--divider);
-    font-size: 12px;
-  }
-
   header {
     --icon-size: 78px;
     display: flex;
@@ -264,6 +211,13 @@ import ProjectIcon from './ProjectIcon.astro';
     background: var(--surface);
     backdrop-filter: var(--blur);
   }
+  .guides {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .guides li + li {
+    margin-top: 6px;
+  }
   aside h3:first-child {
     margin-top: 0;
   }
@@ -274,9 +228,6 @@ import ProjectIcon from './ProjectIcon.astro';
     }
     #projects-title {
       margin-bottom: 32px;
-    }
-    .card {
-      min-height: 0;
     }
     header {
       --icon-size: 54px;

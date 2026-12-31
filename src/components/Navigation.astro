@@ -1,6 +1,7 @@
 ---
 import { sections } from '../data/destinations';
 import { profile } from '../data/profile';
+import { page } from '../lib/asset';
 ---
 
 <nav class="pill" aria-label="Main">
@@ -8,7 +9,7 @@ import { profile } from '../data/profile';
   <span class="skin orange sky-layer" data-phase="orange"></span>
   <span class="skin blue sky-layer" data-phase="blue"></span>
 
-  {sections.map(({ id, label }) => <a href={`#${id}`} data-destination={id} data-section-link>{label}</a>)}
+  {sections.map(({ id, label }) => <a href={page(`#${id}`)} data-destination={id} data-section-link>{label}</a>)}
   {
     profile.links.map(({ label, href, icon }) => (
       <a href={href} aria-label={label}>
@@ -149,6 +150,12 @@ import { profile } from '../data/profile';
     }
     a {
       padding: 12px 7px;
+    }
+  }
+  /* Only two sections fit next to the icons. The third keeps its planet. */
+  @media (max-width: 600px) {
+    a[data-destination='how-i-work'] {
+      display: none;
     }
   }
   .lock .skin {

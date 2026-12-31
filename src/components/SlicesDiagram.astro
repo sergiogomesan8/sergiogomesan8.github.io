@@ -1,0 +1,60 @@
+---
+const layers = [
+  { name: 'Screen', tasks: 3 },
+  { name: 'Endpoint', tasks: 3 },
+  { name: 'Database', tasks: 2 },
+];
+const stories = ['Story 1', 'Story 2', 'Story 3', 'Left out'];
+---
+
+<div
+  class="slices"
+  role="img"
+  aria-label="A grid with the layers as rows and the stories as columns. Story 1, the first to be built, has a task in every layer. Story 3 needs no change in the database. The last story, worth little, is left out and has no tasks."
+>
+  <span></span>
+  {stories.map((story) => <span class="story">{story}</span>)}
+  {
+    layers.map(({ name, tasks }) => (
+      <>
+        <span class="layer">{name}</span>
+        {stories.map((_, index) => <span class:list={['cell', { first: index === 0, empty: index >= tasks }]}>{index < tasks && 'task'}</span>)}
+      </>
+    ))
+  }
+</div>
+
+<style>
+  .slices {
+    display: grid;
+    grid-template-columns: auto repeat(4, minmax(0, 1fr));
+    gap: clamp(5px, 1vw, 10px);
+    font-size: clamp(11px, 1.4vw, 14px);
+    line-height: 1.2;
+    text-align: center;
+  }
+  .story,
+  .layer {
+    align-self: center;
+    padding: 8px 0;
+  }
+  .layer {
+    padding-right: 12px;
+    text-align: left;
+  }
+  .cell {
+    min-height: 52px;
+    padding: 18px 4px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .first {
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .empty {
+    border: 1px dashed rgb(255 255 255 / 0.3);
+    background: none;
+  }
+</style>

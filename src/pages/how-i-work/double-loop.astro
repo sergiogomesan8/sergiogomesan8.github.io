@@ -1,0 +1,44 @@
+---
+import DoubleLoopDiagram from '../../components/DoubleLoopDiagram.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const scenario = `Scenario: Tag an expense with a category
+  Given an expense without a category
+  When I tag it as "Travel"
+  Then it appears under "Travel"`;
+
+const history = `refactor: extract the category picker
+feat: store the category of an expense
+feat: tag an expense from its page`;
+---
+
+<GuideLayout id="double-loop">
+  <h2>Two loops</h2>
+  <p>The outer loop says what the system must do. The inner one builds it, one behaviour at a time.</p>
+  <figure>
+    <DoubleLoopDiagram />
+    <figcaption>The inner loop repeats until the scenario passes. Then comes the next scenario.</figcaption>
+  </figure>
+
+  <h2>The outer loop: a scenario</h2>
+  <p>Before any code, I agree on how the system must behave, in the language of the domain: what happens, not how. For example:</p>
+  <pre>{scenario}</pre>
+  <p>It becomes an acceptance test, and it fails, because nothing does that yet. Since it runs, it can't drift away from the code without someone noticing.</p>
+
+  <h2>Before each cycle: tidy first?</h2>
+  <p>I look at the code the cycle will touch. If it is hard to follow or resists the change, I tidy it first: a small change to the structure that doesn't change what the code does. When in doubt, I don't.</p>
+
+  <h2>The inner loop: red, green, refactor</h2>
+  <ul>
+    <li><strong>Red:</strong> a test for one behaviour. It fails, and for the right reason.</li>
+    <li><strong>Green:</strong> the minimal code that makes it pass.</li>
+    <li><strong>Refactor:</strong> clean only what the cycle touched, without changing its behaviour.</li>
+  </ul>
+
+  <h2>One commit per cycle</h2>
+  <p>Red, green and refactor land together. A tidying goes in its own commit, so nobody has to look for a behaviour change inside it. The history of the example could be:</p>
+  <pre>{history}</pre>
+
+  <h2>With an AI agent</h2>
+  <p>The loop is also how I keep control when an agent writes the code. It stops after each step so I can read and judge it, until I tell it to go faster, and nothing is committed without my OK.</p>
+</GuideLayout>
