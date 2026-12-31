@@ -32,4 +32,4 @@ export const planets: Planet[] = [
 ];
 
 /** The destinations that live further down the page, in order. The rest open over it. */
-export const sections: Destination[] = ['experience', 'projects'].flatMap((id) => planets.filter((planet) => planet.id === id));
+export const sections: Destination[] = ['experience', 'projects', 'how-i-work'].flatMap((id) => planets.filter((planet) => planet.id === id));

@@ -1,0 +1,33 @@
+---
+import SlicesDiagram from '../../components/SlicesDiagram.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+---
+
+<GuideLayout id="vertical-slicing">
+  <h2>Three sizes of work</h2>
+  <ul>
+    <li><strong>Feature:</strong> something big the product should offer.</li>
+    <li><strong>Story:</strong> a vertical slice of a feature. Behaviour the user can use and check, working end to end.</li>
+    <li><strong>Task:</strong> one change in one component, in one or more merge requests.</li>
+  </ul>
+  <p>I plan with features and stories, never with tasks. Technical pieces hide what works and what is worth most, so a story is split into tasks only once it is defined.</p>
+
+  <h2>A story crosses every layer it needs</h2>
+  <p>Never a story per layer. A database with no screen on top gives the user nothing to try, and gives me no feedback.</p>
+  <figure>
+    <SlicesDiagram />
+    <figcaption>Each column is a story and works on its own. The first one is the most valuable.</figcaption>
+  </figure>
+  <p>Take the feature <strong>categorize expenses</strong>. One of its stories is <strong>tag an expense with a category</strong>, and its tasks are the category field in the database, the endpoint and the screen. No task is useful to the user alone. The story is, once the three are merged.</p>
+
+  <h2>What goes first</h2>
+  <ul>
+    <li><strong>The most valuable.</strong> A minimal version of several stories beats a complete version of one: feedback comes sooner, on more of the product.</li>
+    <li><strong>What is worth little is dropped,</strong> not built.</li>
+    <li><strong>Keep splitting.</strong> A big story usually hides smaller ones, some worth much more than others.</li>
+    <li><strong>Nothing ahead of need.</strong> Only what is needed now, never an imagined need.</li>
+  </ul>
+
+  <h2>When it is done</h2>
+  <p>Each merge request brings one meaningful change and leaves the main branch with its tests passing. The last one closes its task. The story closes when all its tasks are merged and its acceptance tests pass.</p>
+</GuideLayout>

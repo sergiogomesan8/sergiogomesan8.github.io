@@ -1,6 +1,7 @@
 ---
 import Destination from '../components/Destination.astro';
 import Experience from '../components/Experience.astro';
+import HowIWork from '../components/HowIWork.astro';
 import Identity from '../components/Identity.astro';
 import Monster from '../components/Monster.astro';
 import Navigation from '../components/Navigation.astro';
@@ -27,6 +28,7 @@ const dialogs = [aboutMe, ...planets].filter((destination) => !sections.includes
   <div class="sections">
     <Experience />
     <Projects />
+    <HowIWork />
   </div>
   {dialogs.map((destination) => <Destination {...destination} />)}
 </Layout>

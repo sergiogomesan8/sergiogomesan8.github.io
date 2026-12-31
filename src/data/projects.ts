@@ -10,6 +10,8 @@ export interface Project {
   color: string;
   install: { title: string; commands: string[] };
   highlights: { title: string; items: { name: string; summary: string }[] };
+  /** Ids of the guides that explain the ideas behind it. */
+  guides: string[];
 }
 
 export const projects: Project[] = [
@@ -38,5 +40,6 @@ export const projects: Project[] = [
         { name: 'commit', summary: 'Checks, shows the change and asks first.' },
       ],
     },
+    guides: ['vertical-slicing', 'double-loop'],
   },
 ];
